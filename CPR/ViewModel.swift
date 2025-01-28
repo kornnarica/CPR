@@ -40,7 +40,6 @@ extension ViewModel: VideoCaptureDelegate {
 }
 
 extension ViewModel: VideoProcessingChainDelegate {
-    
     func videoProcessingChain(_ chain: VideoProcessingChain, didDetect poses: [Pose]?, in frame: CGImage) {
         DispatchQueue.global(qos: .userInteractive).async {
             // Draw the poses onto the frame.
@@ -53,14 +52,26 @@ extension ViewModel: VideoProcessingChainDelegate {
         confidenceLevelResult = actionPrediction.0.confidence
         print("\(actionPrediction.0.label) ==== \(actionPrediction.1.label)")
         
-        if actionPrediction.1.label == "up" {
-            lastUpTimestamp = Date().timeIntervalSince1970 // Record the "up" timestamp
+        // if actionPrediction.1.label == "up" {
+        //     lastUpTimestamp = Date().timeIntervalSince1970 // Record the "up" timestamp
+        // }
+        
+        // if actionPrediction.1.label == "down" {
+        //     if let upTime = lastUpTimestamp { // Ensure there's a previous "up" event
+        //         lastDownTimestamp = Date().timeIntervalSince1970
+        //         let interval = lastDownTimestamp! - upTime
+
+        if actionPrediction.1.label == "up"{
+            udResult.append("up")
         }
         
-        if actionPrediction.1.label == "down" {
-            if let upTime = lastUpTimestamp { // Ensure there's a previous "up" event
-                lastDownTimestamp = Date().timeIntervalSince1970
-                let interval = lastDownTimestamp! - upTime
+        if actionPrediction.1.label == "down"{
+            var result = udResult.contains(where: {$0 == "up"})
+            if result == true{
+                count += 1
+                udResult.removeAll()
+            }
+        }
                 
                 // Calculate BPM
                 let bpm = Int(60 / interval)  // Convert interval (seconds) to BPM
@@ -83,7 +94,6 @@ extension ViewModel: VideoProcessingChainDelegate {
                 
             }
         }
-    }
 
     private func drawPoses(_ poses: [Pose]?, onto frame: CGImage) {
         // Create a default render format at a scale of 1:1.
@@ -129,5 +139,5 @@ extension ViewModel: VideoProcessingChainDelegate {
             self.currentFrame = frameWithPosesRendering.cgImage
         }
     }
-}
+
 
