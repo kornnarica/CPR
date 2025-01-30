@@ -60,7 +60,7 @@ extension ViewModel: VideoProcessingChainDelegate {
         //     if let upTime = lastUpTimestamp { // Ensure there's a previous "up" event
         //         lastDownTimestamp = Date().timeIntervalSince1970
         //         let interval = lastDownTimestamp! - upTime
-
+        
         if actionPrediction.1.label == "up"{
             udResult.append("up")
         }
@@ -72,29 +72,26 @@ extension ViewModel: VideoProcessingChainDelegate {
                 udResult.removeAll()
             }
         }
-                
-                // Calculate BPM
-                let bpm = Int(60 / interval)  // Convert interval (seconds) to BPM
-                
-                // Display the BPM
-                cprBPM = "\(bpm) BPM"
-                
-                // Provide feedback based on the speed
-                if interval < targetInterval {
-                    cprSpeedFeedback = "CPR too fast! Interval: \(String(format: "%.2f", interval)) seconds"
-                } else if interval > targetInterval {
-                    cprSpeedFeedback = "CPR too slow! Interval: \(String(format: "%.2f", interval)) seconds"
-                } else {
-                    cprSpeedFeedback = "CPR speed is correct! Interval: \(String(format: "%.2f", interval)) seconds"
-                }
-                
-                // Reset for the next cycle
-                lastUpTimestamp = nil
-                lastDownTimestamp = nil
-                
-            }
-        }
-
+        
+        // Calculate BPM
+        //                let bpm = Int(60 / interval)  // Convert interval (seconds) to BPM
+        //
+        //                // Display the BPM
+        //                cprBPM = "\(bpm) BPM"
+        //
+        //                // Provide feedback based on the speed
+        //                if interval < targetInterval {
+        //                    cprSpeedFeedback = "CPR too fast! Interval: \(String(format: "%.2f", interval)) seconds"
+        //                } else if interval > targetInterval {
+        //                    cprSpeedFeedback = "CPR too slow! Interval: \(String(format: "%.2f", interval)) seconds"
+        //                } else {
+        //                    cprSpeedFeedback = "CPR speed is correct! Interval: \(String(format: "%.2f", interval)) seconds"
+        //                }
+        //
+        // Reset for the next cycle
+        lastUpTimestamp = nil
+        lastDownTimestamp = nil
+    }
     private func drawPoses(_ poses: [Pose]?, onto frame: CGImage) {
         // Create a default render format at a scale of 1:1.
         let renderFormat = UIGraphicsImageRendererFormat()
@@ -139,5 +136,4 @@ extension ViewModel: VideoProcessingChainDelegate {
             self.currentFrame = frameWithPosesRendering.cgImage
         }
     }
-
-
+}
