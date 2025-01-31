@@ -5,6 +5,7 @@
 //  Created by Kornpong Swatdipong on 27/10/2567 BE.
 //
 
+
 import SwiftUI
 import AVFoundation
 
@@ -49,7 +50,7 @@ struct ContentView: View {
     let gender = ["Male", "Female"]
     let age = ["Adult", "Child"]
     let patient = ["1", "2", "3+"]
-    let condition = ["Normal", "Gasping", "Not Breathing"]
+    let condition = ["Breathing", "Gasping", "Not Breathing"]
     let bystanders = ["Alone", "2-5", "6+"]
     
     var body: some View {
@@ -209,9 +210,9 @@ struct ContentView: View {
                         
                         let sentence = selections.joined(separator: ". ")
                         
-                        let utterance = AVSpeechUtterance(string: sentence)
-                        utterance.voice = AVSpeechSynthesisVoice(language: "en-GB")
-                        utterance.rate = 0.5  // Adjust speed if necessary
+                        let utterance = AVSpeechUtterance(string: "Hello, there's an emergency that requires help. Someone is unconscious, that person is \(sentence)")
+                        utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                        utterance.rate = 0.4
                         
                         synthesizer.speak(utterance)
                     } label: {

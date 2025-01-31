@@ -13,11 +13,48 @@ struct Step {
     var description: String
 }
 
+struct InstructionCardView: View {
+    var step: Step
+    var order: Int
+    
+    var body: some View {
+        VStack {
+            
+            Text("Instructions")
+                .font(.custom("Renner", size: 55))
+                .bold()
+            
+            Rectangle()
+                .frame(width: 300, height: 1)
+                .foregroundStyle(Color.color2)
+            
+            Rectangle()
+                .frame(width: 300, height: 1)
+                .foregroundStyle(Color.color2)
+                .padding(10)
+            
+            Image(step.image)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 400, height: 400)
+            
+            Text("Step \(order + 1)")
+                .foregroundStyle(Color.colorText1)
+                .font(.custom("Renner", size: 30))
+                .bold()
+            
+            Text(step.description)
+                .foregroundStyle(Color.colorText2)
+                .font(.custom("Renner", size: 20))
+        }
+    }
+}
+
 struct InstructionView: View {
     @State private var startCPR = false
     @State private var current: Int = 0
     @State private var synthesizer = AVSpeechSynthesizer()
-
+    
     var steps: [Step] = [
         Step(image: "cpr1", description: "Call for help from everyone"),
         Step(image: "cpr2", description: "Lay the person on their back."),
@@ -29,57 +66,60 @@ struct InstructionView: View {
         ZStack {
             Color.colorBackground
                 .ignoresSafeArea()
-
-            TabView(selection: $current) {
-                ForEach(0..<steps.count, id: \.self) { i in
-                    VStack {
-                        InstructionCardView(step: steps[i], order: i)
-                            .padding(.bottom)
-
-                        HStack {
-                            Button {
-                                current -= 1
-                                speakStep(current) // Speak when navigating back
-                            } label: {
-                                Text("Back")
-                                    .padding()
-                                    .foregroundStyle(Color.colorContrast)
-                                    .font(.title3)
-                            }
-                            .frame(width: 100, height: 60)
-                            .background(Color.colorText2)
-                            .cornerRadius(15)
-                            .opacity(current == 0 ? 0.2 : 1)
-                            .disabled(current == 0)
-
-                            Button {
-                                if current == 0 || current == 1 || current == 2{
-                                    current += 1
-                                    speakStep(current) // Speak when moving to next step
-//                                } else if current == 2{
-                                    // Placeholder for any future action
-                                }
-                            } label: {
-                                if current == 3 {
-                                    Button(action: { startCPR = true }) {
-                                        Text("Start CPR")
-                                            .padding()
-                                            .foregroundStyle(Color.colorContrast)
-                                            .background(Color.colorText2)
-                                            .cornerRadius(15)
-                                            .frame(width: 150, height: 60)
-                                    }
-                                    NavigationLink("", destination: CprView(), isActive: $startCPR)
-                                } else {
-                                    Text("Next")
+            
+            VStack {
+                TabView(selection: $current) {
+                    ForEach(0..<steps.count, id: \.self) { i in
+                        VStack {
+                            InstructionCardView(step: steps[i], order: i)
+                                .padding(.bottom)
+                            
+                            HStack {
+                                Button {
+                                    current -= 1
+                                    speakStep(current) // Speak when navigating back
+                                } label: {
+                                    Text("< Back")
                                         .padding()
                                         .foregroundStyle(Color.colorContrast)
                                         .font(.title3)
                                 }
+                                .frame(width: 100, height: 50)
+                                .background(Color.colorText2)
+                                .cornerRadius(15)
+                                .opacity(current == 0 ? 0.2 : 1)
+                                .disabled(current == 0)
+                                
+                                Button {
+                                    if current == 0 || current == 1 || current == 2{
+                                        current += 1
+                                        speakStep(current) // Speak when moving to next step
+                                        //                                } else if current == 2{
+                                        // Placeholder for any future action
+                                    }
+                                } label: {
+                                    if current == 3 {
+                                        Button(action: { startCPR = true }) {
+                                            Text("Start CPR")
+                                                .padding()
+                                                .foregroundStyle(Color.colorContrast)
+                                                .background(Color.colorText2)
+                                                .cornerRadius(15)
+                                                .frame(width: 120, height: 50)
+                                                .fixedSize(horizontal: true, vertical: false)
+                                        }
+                                        NavigationLink("", destination: CprView(), isActive: $startCPR)
+                                    } else {
+                                        Text("Next >")
+                                            .padding()
+                                            .foregroundStyle(Color.colorContrast)
+                                            .font(.title3)
+                                    }
+                                }
+                                .frame(width: 100, height: 50)
+                                .background(Color.colorText2)
+                                .cornerRadius(15)
                             }
-                            .frame(width: 100, height: 60)
-                            .background(Color.colorText2)
-                            .cornerRadius(15)
                         }
                     }
                 }
@@ -97,32 +137,9 @@ struct InstructionView: View {
     func speakStep(_ stepIndex: Int) {
         let stepDescription = steps[stepIndex].description
         let utterance = AVSpeechUtterance(string: stepDescription)
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-GB")
+        utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
         utterance.rate = 0.5
         synthesizer.speak(utterance)
-    }
-}
-
-struct InstructionCardView: View {
-    var step: Step
-    var order: Int
-    
-    var body: some View {
-        VStack {
-            Image(step.image)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 400, height: 400)
-            
-            Text("STEP \(order + 1)")
-                .foregroundStyle(Color.colorText1)
-                .font(.title)
-                .bold()
-            
-            Text(step.description)
-                .foregroundStyle(Color.colorText2)
-                .font(.title2)
-        }
     }
 }
 

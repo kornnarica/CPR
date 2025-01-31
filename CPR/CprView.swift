@@ -34,8 +34,8 @@ enum AnimationState: CaseIterable {
 var audioPlayer: AVAudioPlayer?
 
 struct CprView: View {
-    @State private var minute = 0
-    @State private var second = 20
+    @State private var minute = 2
+    @State private var second = 0
     @State private var timerDisplay = ""
     @State private var timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State private var blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
@@ -48,7 +48,7 @@ struct CprView: View {
     
     var body: some View {
         ZStack {
-            Color.colorContrast
+            Color.colorBackground
                 .ignoresSafeArea()
             
             VStack {
@@ -63,16 +63,16 @@ struct CprView: View {
                                 second = 59
                             }else if second == 8 && minute == 0{
                                 let utterance = AVSpeechUtterance(string: "prepare to Change person")
-                                utterance.voice = AVSpeechSynthesisVoice(language: "en-GB")
-                                utterance.rate = 0.1
+                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                utterance.rate = 0.5
                                 
                                 synthesizer.speak(utterance)
                                 second -= 1
                                 
                             } else if second == 0 && minute == 0 {
                                 let utterance = AVSpeechUtterance(string: "Change person")
-                                utterance.voice = AVSpeechSynthesisVoice(language: "en-GB")
-                                utterance.rate = 0.1
+                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                utterance.rate = 0.5
                                 
                                 synthesizer.speak(utterance)
                                 
@@ -98,9 +98,9 @@ struct CprView: View {
                                     self.showButton = true
                                     
                                     let utterance = AVSpeechUtterance(string: "Give 2 mouth blows")
-                                    utterance.voice = AVSpeechSynthesisVoice(language: "en-GB")
+                                    utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
                                     
-                                    utterance.rate = 0.1
+                                    utterance.rate = 0.5
                                     
                                     synthesizer.speak(utterance)
                                 }
@@ -128,6 +128,7 @@ struct CprView: View {
                             audioPlayer?.play()
                             beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
                             blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                            beatCount = 0
                         }
                     }
                 }
@@ -159,15 +160,34 @@ struct CprView: View {
                 
                 if showButton {
                     Button("2 Mouth Blows (Optional)") {
+
+                        beatTimer.upstream.connect().cancel()
+                        audioPlayer?.stop()
+                        
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
+                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+                            playSound(sound: "metronome", type: "wav")
+                        }
+
+                        // Increase time for the CPR timer
                         second += 10
                         if second >= 60 {
                             second -= 60
                             minute += 1
                         }
+                        
                         withAnimation {
                             self.showButton = false
                         }
                     }
+                    .foregroundStyle(Color.colorText1)
+                    .font(.title)
+                    .bold()
+                    .padding()
+                    .background(Color.blue)
+                    .cornerRadius(10)
+                    .transition(.scale)
+
                     .foregroundStyle(Color.colorText1)
                     .font(.title)
                     .bold()
