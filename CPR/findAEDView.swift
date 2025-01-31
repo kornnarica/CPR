@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct findAEDView: View {
-    @Binding var showAED: Bool  // Bind the showAED state to control dismissal
+    @Binding var showAED: Bool
 
     var body: some View {
         ZStack {
@@ -17,16 +17,16 @@ struct findAEDView: View {
                 .ignoresSafeArea()
             
             VStack {
-                VStack(spacing: 30) { // Increased spacing for larger layout
+                VStack(spacing: 30) {
                     title
                     findBoth
-                    HStack(spacing: 20) { // Two buttons next to each other
+                    HStack(spacing: 20) {
                         findAED
                         findPerson
                     }
                 }
-                .padding(.horizontal, 40) // Increased horizontal padding
-                .padding(.vertical, 50)   // Increased vertical padding
+                .padding(.horizontal, 40)
+                .padding(.vertical, 50)
                 .background(background)
                 .clipShape(RoundedRectangle(cornerRadius: 20))  // Rounded corners
                 .shadow(color: Color.colorBackground.opacity(0.4), radius: 15, x: 0, y: 10)

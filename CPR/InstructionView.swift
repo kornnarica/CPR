@@ -16,7 +16,7 @@ struct Step {
 struct InstructionView: View {
     @State private var startCPR = false
     @State private var current: Int = 0
-    @State private var synthesizer = AVSpeechSynthesizer() // Speech synthesizer instance
+    @State private var synthesizer = AVSpeechSynthesizer()
 
     var steps: [Step] = [
         Step(image: "cpr1", description: "Call for help from everyone"),
@@ -98,7 +98,7 @@ struct InstructionView: View {
         let stepDescription = steps[stepIndex].description
         let utterance = AVSpeechUtterance(string: stepDescription)
         utterance.voice = AVSpeechSynthesisVoice(language: "en-GB")
-        utterance.rate = 0.5 // Adjust speech rate if needed
+        utterance.rate = 0.5
         synthesizer.speak(utterance)
     }
 }

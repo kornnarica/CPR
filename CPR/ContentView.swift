@@ -6,10 +6,13 @@
 //
 
 import SwiftUI
+import AVFoundation
 
 struct selectButton: View {
     var label: String
     var isSelected: Bool
+    var fontSize: CGFloat
+    var buttonSize: CGFloat
     var action: () -> Void
     
     var body: some View {
@@ -17,20 +20,26 @@ struct selectButton: View {
             HStack {
                 Image(systemName: isSelected ? "circle.fill" : "circle")
                     .resizable()
-                    .frame(width: 30, height: 30)
+                    .frame(width: buttonSize, height: buttonSize)
                     .foregroundStyle(Color.color1)
                 Text(label)
-                    .padding(.leading, 10)
+                    .font(.system(size: fontSize))
+                    .padding(.trailing, 10)
+                    .foregroundStyle(Color.colorText1)
+                    .fixedSize(horizontal: true, vertical: true)
+                    .frame(maxWidth: 80, alignment: .leading)
             }
+            .padding(.leading,20)
         }
     }
 }
 
 struct ContentView: View {
-    @State var showChecklist: Bool = false
     @State private var goToInstruction = false
     @State var findAED = false
     @State var showAED: Bool = false
+    let synthesizer = AVSpeechSynthesizer()
+    
     @State private var selectGender: String = ""
     @State private var selectAge: String = ""
     @State private var selectPatients: String = ""
@@ -40,8 +49,8 @@ struct ContentView: View {
     let gender = ["Male", "Female"]
     let age = ["Adult", "Child"]
     let patient = ["1", "2", "3+"]
-    let condition = ["normal","gasping", "not breathing"]
-    let bystanders = ["alone", "2-5", "6+"]
+    let condition = ["Normal", "Gasping", "Not Breathing"]
+    let bystanders = ["Alone", "2-5", "6+"]
     
     var body: some View {
         ZStack {
@@ -51,11 +60,12 @@ struct ContentView: View {
             VStack {
                 Button {
                     showAED = true
+                    
                 } label: {
                     Text("Find Help")
                         .font(.title3)
                         .bold()
-                        .frame(maxWidth: 150, maxHeight: 50)
+                        .frame(width: 150, height: 75)
                         .background(Color.colorText1)
                         .cornerRadius(20)
                         .foregroundStyle(Color.colorBackground)
@@ -73,82 +83,152 @@ struct ContentView: View {
                     .padding(10)
                 
                 VStack(spacing: 20) {
+                    
                     // Gender Section
-                    HStack {
+                    HStack(alignment: .center, spacing: 10) {
                         Text("Gender:")
-                            .font(.headline)
+                            .font(.system(size: 25))
+                            .bold()
+                            .frame(width: 120, alignment: .leading)
+                            .padding(.leading, 20)
                         ForEach(gender, id: \.self) { gender in
-                            selectButton(label: gender, isSelected: selectGender == gender) {
+                            selectButton(label: gender, isSelected: selectGender == gender, fontSize: 16, buttonSize: 20) {
                                 selectGender = gender
                             }
                         }
                     }
                     
                     // Age Section
-                    HStack {
+                    HStack(alignment: .center, spacing: 10) {
                         Text("Age:")
-                            .font(.headline)
+                            .font(.system(size: 25))
+                            .bold()
+                            .frame(width: 120, alignment: .leading)
+                            .padding(.leading, 20)
                         ForEach(age, id: \.self) { age in
-                            selectButton(label: age, isSelected: selectAge == age) {
+                            selectButton(label: age, isSelected: selectAge == age, fontSize: 16, buttonSize: 20) {
                                 selectAge = age
                             }
                         }
                     }
                     
-                    // Number of Patients Section
-                    HStack {
+                    // Number of Patients Section (Two-line layout)
+                    HStack(alignment: .top, spacing: 10) {
+                        
                         Text("Patients:")
-                            .font(.headline)
-                        ForEach(patient, id: \.self) { patient in
-                            selectButton(label: patient, isSelected: selectPatients == patient) {
-                                selectPatients = patient
+                            .font(.system(size: 25))
+                            .bold()
+                            .frame(width: 120, alignment: .leading)
+                            .padding(.leading, 20)
+                        
+                        
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack {
+                                selectButton(label: "1", isSelected: selectPatients == "1", fontSize: 16, buttonSize: 20) {
+                                    selectPatients = "1"
+                                }
+                                selectButton(label: "2", isSelected: selectPatients == "2", fontSize: 16, buttonSize: 20) {
+                                    selectPatients = "2"
+                                }
+                            }
+                            .padding(.bottom,5)
+                            
+                            HStack {
+                                selectButton(label: "3+", isSelected: selectPatients == "3+", fontSize: 16, buttonSize: 20) {
+                                    selectPatients = "3+"
+                                }
                             }
                         }
                     }
                     
-                    // Condition Section
-                    HStack {
+                    // Condition Section (Two-line layout)
+                    HStack(alignment: .top, spacing: 10) {
                         Text("Condition:")
-                            .font(.headline)
-                        ForEach(condition, id: \.self) { condition in
-                            selectButton(label: condition, isSelected: selectCondition == condition) {
-                                selectCondition = condition
+                            .font(.system(size: 25))
+                            .bold()
+                            .frame(width: 120, alignment: .leading)                                    .padding(.leading, 20)
+                        
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack {
+                                selectButton(label: "Normal", isSelected: selectCondition == "Normal", fontSize: 16, buttonSize: 20) {
+                                    selectCondition = "Normal"
+                                }
+                                
+                                selectButton(label: "Gasping", isSelected: selectCondition == "Gasping", fontSize: 16, buttonSize: 20) {
+                                    selectCondition = "Gasping"
+                                }
+                            }
+                            .padding(.bottom,5)
+                            
+                            HStack {
+                                selectButton(label: "Not Breathing", isSelected: selectCondition == "Not Breathing", fontSize: 16, buttonSize: 20) {
+                                    selectCondition = "Not Breathing"
+                                }
                             }
                         }
                     }
                     
                     // Number of Bystanders Section
-                    HStack {
-                        Text("Bystanders:")
-                            .font(.headline)
-                        ForEach(bystanders, id: \.self) { bystander in
-                            selectButton(label: bystander, isSelected: selectBystanders == bystander) {
-                                selectBystanders = bystander
+                    HStack(alignment: .top, spacing: 10) {
+                        Text("Bystander:")
+                            .font(.system(size: 25))
+                            .bold()
+                            .fixedSize(horizontal: true, vertical: false)
+                            .frame(width: 120, alignment: .leading)
+                            .padding(.leading, 20)
+                        
+                        VStack(alignment: .leading, spacing: 5) {
+                            HStack {
+                                selectButton(label: "Alone", isSelected: selectBystanders == "Alone", fontSize: 16, buttonSize: 20) {
+                                    selectBystanders = "Alone"
+                                }
+                                
+                                selectButton(label: "2-5", isSelected: selectBystanders == "2-5", fontSize: 16, buttonSize: 20) {
+                                    selectBystanders = "2-5"
+                                }
+                            }
+                            .padding(.bottom, 5)
+                            
+                            HStack {
+                                selectButton(label: "6+", isSelected: selectBystanders == "6+", fontSize: 16, buttonSize: 20) {
+                                    selectBystanders = "6+"
+                                }
                             }
                         }
                     }
                     
-                    // Call Ambulance Button
+                    // Call Ambulance Button (Reads all selected options)
                     Button {
-                        // Action to call an ambulance
+                        let selections = [
+                            "Gender: \(selectGender.isEmpty ? "Not selected" : selectGender)",
+                            "Age: \(selectAge.isEmpty ? "Not selected" : selectAge)",
+                            "Patients: \(selectPatients.isEmpty ? "Not selected" : selectPatients)",
+                            "Condition: \(selectCondition.isEmpty ? "Not selected" : selectCondition)",
+                            "Bystanders: \(selectBystanders.isEmpty ? "Not selected" : selectBystanders)"
+                        ]
+                        
+                        let sentence = selections.joined(separator: ". ")
+                        
+                        let utterance = AVSpeechUtterance(string: sentence)
+                        utterance.voice = AVSpeechSynthesisVoice(language: "en-GB")
+                        utterance.rate = 0.5  // Adjust speed if necessary
+                        
+                        synthesizer.speak(utterance)
                     } label: {
                         Text("Call Ambulance")
                             .font(.title2)
                             .bold()
-                            .frame(maxWidth: .infinity, maxHeight: 50)
+                            .frame(width: 300, height: 75)
                             .background(Color.colorText1)
                             .cornerRadius(20)
                             .foregroundStyle(Color.colorBackground)
                     }
-                    .padding(20)
                     
-                    // Divider
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
                         .padding(10)
                     
-                    // Instructions Button
                     Button(action: { goToInstruction = true }) {
                         Text("Instructions")
                             .foregroundStyle(.white)
@@ -158,17 +238,15 @@ struct ContentView: View {
                             .cornerRadius(10)
                     }
                 }
+                
+                NavigationLink("", destination: InstructionView(), isActive: $goToInstruction)
+                    .padding(10)
             }
-            
-            NavigationLink("", destination: InstructionView(), isActive: $goToInstruction)
-                .padding(10)
-            
             if showAED {
                 findAEDView(showAED: $showAED)
+                    .transition(.move(edge: .bottom))
             }
         }
-        .navigationTitle("EMERGENCY")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

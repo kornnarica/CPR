@@ -43,7 +43,7 @@ struct CprView: View {
     @State private var showButton = false
     @State private var buttonTimer = 15
     @State private var isButtonActive = false
-    @State private var beatCount = 0 // New state variable to count beats
+    @State private var beatCount = 0
     let synthesizer = AVSpeechSynthesizer()
     
     var body: some View {
