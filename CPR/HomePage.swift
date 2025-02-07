@@ -23,15 +23,16 @@ struct HomePage: View {
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
                         .padding(10)
+                        .padding(.top, 100)
                     
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
                     
-//                    Image("AppLogo")
-//                        .resizable()
-//                        .scaledToFit()
-//                        .frame(width: 400,height: 400)
+                    Image("appLogo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 300,height: 250)
                     
                     Button(action: { goToTrain = true }) {
                         Text("Training Mode")
@@ -54,6 +55,9 @@ struct HomePage: View {
                             .background(Color.color1)
                             .cornerRadius(50)
                     }
+                    
+                    Spacer()
+                    
                     NavigationLink("", destination:  ContentView(), isActive: $goToRescue)
                         .padding(10)
                 }

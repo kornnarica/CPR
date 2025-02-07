@@ -33,7 +33,6 @@ struct TrainingView: View {
                                                .resizable()
                                                .scaledToFit()
                                                .frame(width: 350, height: 400)
-                                               .background(.red)
                         
                         Rectangle()
                             .frame(width: 300, height: 1)

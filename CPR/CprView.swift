@@ -57,8 +57,19 @@ struct CprView: View {
             
             VStack {
                 VStack {
+                    
+                    Rectangle()
+                        .frame(width: 300, height: 1)
+                        .foregroundStyle(Color.color2)
+                        .padding(5)
+                        .padding(.top, 100)
+                    
+                    Rectangle()
+                        .frame(width: 300, height: 1)
+                        .foregroundStyle(Color.color2)
+                    
                     Text(timerDisplay)
-                        .font(.title)
+                        .font(.custom("renner", size: 40))
                         .bold()
                         .foregroundStyle(Color.colorText1)
                         .onReceive(timer) { _ in
@@ -127,7 +138,7 @@ struct CprView: View {
                         }
                     
                     if minute == 0 && second == 0 {
-                        Button("Change Person") {
+                        Button("Change Person"){
                             minute = 2
                             second = 0
                             timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -136,6 +147,10 @@ struct CprView: View {
                             blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
                             beatCount = 0
                         }
+                        .foregroundStyle(Color.colorBackground)
+                        .frame(width: 175,height: 50)
+                        .background(Color.color3)
+                        .cornerRadius(25)
                     }
                 }
                 .frame(height: 100)
@@ -160,15 +175,14 @@ struct CprView: View {
                         
                         Text("\(beatCount)")
                             .font(.system(size: 80))
-                            .foregroundStyle(Color.colorContrast)
+                            .foregroundStyle(Color.colorBackground)
                             .bold()
                     }
                     .frame(height: 100)
                     .transition(.push(from: .trailing))
                     
-                    
                 } else {
-                    Image("cpr1")
+                    Image("cprMouthBlow")
                         .resizable()
                         .frame(width: 250,height: 250)
                         .transition(.push(from: .trailing))
@@ -211,12 +225,12 @@ struct CprView: View {
                             self.showButton = false
                         }
                     }
-                    .foregroundStyle(Color.colorText1)
-                    .font(.title)
+                    .foregroundStyle(Color.colorBackground)
+                    .font(.custom("renner", size: 30))
                     .bold()
                     .padding()
-                    .background(Color.blue)
-                    .cornerRadius(10)
+                    .background(Color.color3)
+                    .cornerRadius(40)
                     .transition(.scale)
                 }
                 
