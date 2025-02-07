@@ -31,7 +31,9 @@ struct TrainingView: View {
                     if let currentFrame = viewModel.currentFrame {
                                            Image(decorative: currentFrame, scale: 1, orientation: Image.Orientation.left)
                                                .resizable()
-                                               .frame(width: 300, height: 200)
+                                               .scaledToFit()
+                                               .frame(width: 350, height: 400)
+                                               .background(.red)
                         
                         Rectangle()
                             .frame(width: 300, height: 1)
@@ -45,6 +47,7 @@ struct TrainingView: View {
                             Text(viewModel.predictedResult ?? "No Result")
                                 .font(.custom("Renner", size: 20))
                                 .bold()
+                                .foregroundStyle(Color.colorBackground)
                         }
                         .padding(5)
                         
@@ -52,9 +55,10 @@ struct TrainingView: View {
                             Circle()
                                 .frame(width: 100, height: 100)
                                 .foregroundStyle(Color.color1)
-                            Text("\(String(describing: Int(viewModel.cprBPM))) BPM")
+                            Text("\(viewModel.cprBPM)")
                                 .font(.custom("Renner", size: 20))
                                 .bold()
+                                .foregroundStyle(Color.colorBackground)
                         }
                         .padding(5)
                         
@@ -65,6 +69,7 @@ struct TrainingView: View {
                             Text("\(viewModel.count)")
                                 .font(.custom("Renner", size: 20))
                                 .bold()
+                                .foregroundStyle(Color.colorBackground)
                         }
                         .padding(5)
                     }
@@ -75,6 +80,7 @@ struct TrainingView: View {
                     
                     Text("Feedback")
                         .font(.custom("Renner",size: 30))
+                        .foregroundStyle(Color.colorBackground)
                     
                     ZStack{
                         Rectangle()
@@ -90,8 +96,9 @@ struct TrainingView: View {
                                 .cornerRadius(50)
                         }
                     }
-                    //
-                    
+                    Rectangle()
+                        .frame(width: 300, height: 1)
+                        .foregroundStyle(Color.color2)
                 }
             }
         }

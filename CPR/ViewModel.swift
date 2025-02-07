@@ -8,6 +8,7 @@
 import Foundation
 import CoreImage
 import UIKit
+import AVFoundation
 
 class ViewModel: ObservableObject {
     
@@ -18,10 +19,12 @@ class ViewModel: ObservableObject {
     @Published var cameraManager: CameraManager!
     @Published var cprSpeedFeedback: String = "Perform CPR at 100-120 BPM"
     @Published var cprBPM: String = "0 BPM"  // This will display the BPM speed
+    var timer: Timer?
+    var countSecond = 0
     
-    private var lastUpTimestamp: TimeInterval? = nil
-    private var lastDownTimestamp: TimeInterval? = nil
-    private let targetInterval: TimeInterval = 1  // Target interval for 120 BPM
+    private let minTargetBPM = 100
+    private let maxTargetBPM = 120
+    
     var udResult: [String] = [] // Used to track "up" and "down" states
     
     var videoProcessingChain: VideoProcessingChain!
@@ -30,6 +33,9 @@ class ViewModel: ObservableObject {
         videoProcessingChain = VideoProcessingChain()
         videoProcessingChain.delegate = self
         cameraManager = CameraManager(delegate: self)
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true, block: { _ in
+            self.countSecond += 1
+        })
     }
 }
 
@@ -74,23 +80,19 @@ extension ViewModel: VideoProcessingChainDelegate {
         }
         
         // Calculate BPM
-        //                let bpm = Int(60 / interval)  // Convert interval (seconds) to BPM
-        //
-        //                // Display the BPM
-        //                cprBPM = "\(bpm) BPM"
-        //
-        //                // Provide feedback based on the speed
-        //                if interval < targetInterval {
-        //                    cprSpeedFeedback = "CPR too fast! Interval: \(String(format: "%.2f", interval)) seconds"
-        //                } else if interval > targetInterval {
-        //                    cprSpeedFeedback = "CPR too slow! Interval: \(String(format: "%.2f", interval)) seconds"
-        //                } else {
-        //                    cprSpeedFeedback = "CPR speed is correct! Interval: \(String(format: "%.2f", interval)) seconds"
-        //                }
-        //
-        // Reset for the next cycle
-        lastUpTimestamp = nil
-        lastDownTimestamp = nil
+        let BPM = (count * 60)/countSecond // Convert interval (seconds) to BPM
+        
+        // Display the BPM
+        cprBPM = "\(BPM) BPM"
+        
+        // Provide feedback based on the speed
+        if BPM < minTargetBPM {
+            cprSpeedFeedback = "CPR too slow!"
+        } else if BPM > maxTargetBPM {
+            cprSpeedFeedback = "CPR too fast!"
+        } else {
+            cprSpeedFeedback = "CPR speed is correct!"
+        }
     }
     private func drawPoses(_ poses: [Pose]?, onto frame: CGImage) {
         // Create a default render format at a scale of 1:1.

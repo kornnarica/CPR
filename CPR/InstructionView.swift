@@ -37,6 +37,7 @@ struct InstructionCardView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 400, height: 400)
+                .background(.red)
             
             Text("Step \(order + 1)")
                 .foregroundStyle(Color.colorText1)
@@ -59,7 +60,7 @@ struct InstructionView: View {
         Step(image: "cpr1", description: "Call for help from everyone"),
         Step(image: "cpr2", description: "Lay the person on their back."),
         Step(image: "cpr3", description: "Open the airway by tilting their head up."),
-        Step(image: "cpr3", description: "Adjust your own position.")
+        Step(image: "cpr4", description: "Adjust your own position.")
     ]
     
     var body: some View {

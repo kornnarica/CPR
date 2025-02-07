@@ -34,18 +34,22 @@ enum AnimationState: CaseIterable {
 var audioPlayer: AVAudioPlayer?
 
 struct CprView: View {
+    @State private var AEDArrives = false
     @State private var minute = 2
     @State private var second = 0
     @State private var timerDisplay = ""
     @State private var timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    @State private var blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+    @State private var blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect() //15
     @State private var beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
     @State private var showButton = false
     @State private var buttonTimer = 15
     @State private var isButtonActive = false
     @State private var beatCount = 0
-    let synthesizer = AVSpeechSynthesizer()
+    @State private var mouthBlowMode = false
+    @State private var mouthBlowModeTimer = Timer.publish(every: 10, on: .main, in: .common)
+    @State private var showAlert = false
     
+    let synthesizer = AVSpeechSynthesizer()
     var body: some View {
         ZStack {
             Color.colorBackground
@@ -78,6 +82,8 @@ struct CprView: View {
                                 
                                 timer.upstream.connect().cancel()
                                 audioPlayer?.stop()
+                                
+                                showAlert = true
                                 
 
                             } else {
@@ -136,45 +142,70 @@ struct CprView: View {
                 
                 Spacer()
                 
-                ZStack(alignment: .center) {
-                    ForEach(1..<5) { i in
-                        Circle()
-                            .frame(width: CGFloat(250 - (i * 30)), height: CGFloat(250 - (i * 30)))
-                            .foregroundStyle(Color.color2)
-                            .phaseAnimator(AnimationState.allCases) { content, state in
-                                content
-                                    .scaleEffect(state.size)
-                                    .opacity(state.opacity)
-                            } animation: { state in
-                                return .easeInOut.speed(0.8)
-                            }
+                if mouthBlowMode == false {
+                    ZStack(alignment: .center) {
+                        ForEach(1..<5) { i in
+                            Circle()
+                                .frame(width: CGFloat(250 - (i * 30)), height: CGFloat(250 - (i * 30)))
+                                .foregroundStyle(Color.color2)
+                                .phaseAnimator(AnimationState.allCases) { content, state in
+                                    content
+                                        .scaleEffect(state.size)
+                                        .opacity(state.opacity)
+                                } animation: { state in
+                                    return .easeInOut.speed(0.8)
+                                }
+                        }
+                        
+                        
+                        Text("\(beatCount)")
+                            .font(.system(size: 80))
+                            .foregroundStyle(Color.colorContrast)
+                            .bold()
                     }
-                    Text("\(beatCount)")
-                        .font(.system(size: 80))
-                        .foregroundStyle(Color.colorContrast)
-                        .bold()
+                    .frame(height: 100)
+                    .transition(.push(from: .trailing))
+                    
+                    
+                } else {
+                    Image("cpr1")
+                        .resizable()
+                        .frame(width: 250,height: 250)
+                        .transition(.push(from: .trailing))
+                        .onReceive(mouthBlowModeTimer) { _ in
+                            withAnimation {
+                                mouthBlowMode = false
+                            }
+                            mouthBlowModeTimer.connect().cancel()
+                            timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+                            audioPlayer?.play()
+                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+                            blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                        }
                 }
-                .frame(height: 100)
                 
                 Spacer()
                 
                 if showButton {
                     Button("2 Mouth Blows (Optional)") {
+                        withAnimation {
+                            mouthBlowMode = true
+                        }
 
+                        mouthBlowModeTimer = Timer.publish(every: 10, on: .main, in: .common)
+                        mouthBlowModeTimer.connect()
+
+                        
+                        beatCount = 0
+                        timer.upstream.connect().cancel()
                         beatTimer.upstream.connect().cancel()
+                        blowTimer.upstream.connect().cancel()
                         audioPlayer?.stop()
                         
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
-                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
-                            playSound(sound: "metronome", type: "wav")
-                        }
-
-                        // Increase time for the CPR timer
-                        second += 10
-                        if second >= 60 {
-                            second -= 60
-                            minute += 1
-                        }
+//                        DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
+//                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+//                            playSound(sound: "metronome", type: "wav")
+//                        }
                         
                         withAnimation {
                             self.showButton = false
@@ -187,30 +218,34 @@ struct CprView: View {
                     .background(Color.blue)
                     .cornerRadius(10)
                     .transition(.scale)
-
-                    .foregroundStyle(Color.colorText1)
-                    .font(.title)
-                    .bold()
-                    .padding()
-                    .background(Color.blue)
-                    .cornerRadius(10)
-                    .transition(.scale)
                 }
                 
                 HStack {
                     Button {
-                        // Implement ambulance call functionality here
+                        AEDArrives = true
                     } label: {
-                        Text("Call ambulance")
+                        Text("AED arrives")
                             .foregroundStyle(Color.colorText1)
                             .font(.title)
                             .bold()
                     }
+                    NavigationLink("", destination: AEDArrivesView(), isActive: $AEDArrives)
                 }
             }
         }
+        .alert("CALL FOR HELP", isPresented: $showAlert, actions: {
+            Button("OK"){
+                minute = 2
+                second = 0
+                timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+                audioPlayer?.play()
+                beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+                blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                beatCount = 0
+            }
+        })
         .onAppear {
-            timerDisplay = "0\(minute):\(second)"
+            timerDisplay = "0\(minute):0\(second)"
             playSound(sound: "metronome", type: "wav")
         }
         .onDisappear {
