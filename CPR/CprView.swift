@@ -184,7 +184,7 @@ struct CprView: View {
                 } else {
                     Image("cprMouthBlow")
                         .resizable()
-                        .frame(width: 250,height: 250)
+                        .frame(width: 300,height: 300)
                         .transition(.push(from: .trailing))
                         .onReceive(mouthBlowModeTimer) { _ in
                             withAnimation {
