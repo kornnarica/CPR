@@ -36,22 +36,6 @@ struct AEDArrivesView: View {
                 Rectangle()
                     .frame(width: 300, height: 1)
                     .foregroundStyle(Color.color2)
-                
-                // Show the mouth blow button if it's still active
-//                if showButton {
-//                    Button("2 Mouth Blows (Optional)") {
-//                        withAnimation {
-//                            showButton = false  // Hide after pressing
-//                        }
-//                    }
-//                    .foregroundStyle(Color.colorBackground)
-//                    .font(.custom("renner", size: 30))
-//                    .bold()
-//                    .padding()
-//                    .background(Color.color3)
-//                    .cornerRadius(40)
-//                    .transition(.scale)
-//                }
             }
         }
     }
