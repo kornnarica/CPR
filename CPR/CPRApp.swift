@@ -17,7 +17,7 @@ struct CPRApp: App {
     
     var body: some Scene {
         WindowGroup {
-            HomePage()
+            OnBoardView()
                 .preferredColorScheme(.light)
                 .onChange(of: scenePhase) { phase in
                     switch phase {

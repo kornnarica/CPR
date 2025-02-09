@@ -269,6 +269,12 @@ struct CprView: View {
                 audioPlayer?.play()
                 beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
                 blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                
+                let utterance = AVSpeechUtterance(string: "Start doing CPR")
+                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                utterance.rate = 0.5
+                
+                synthesizer.speak(utterance)
             }
             .onDisappear {
                 minute = 2

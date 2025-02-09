@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct noInternetView: View {
+struct NoInternetView: View {
     var selectedText: String
     
     var body: some View {
@@ -68,5 +68,5 @@ struct noInternetView: View {
 }
 
 #Preview {
-    noInternetView(selectedText: "Find Person")
+    NoInternetView(selectedText: "Find Person")
 }

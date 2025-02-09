@@ -38,7 +38,7 @@ struct findAEDView: View {
                 }
                 
                 NavigationLink(
-                    destination: noInternetView(selectedText: selectedText ?? ""),
+                    destination: NoInternetView(selectedText: selectedText ?? ""),
                     isActive: $navigate
                 ) {
                     EmptyView()
