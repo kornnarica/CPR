@@ -8,10 +8,12 @@
 import SwiftUI
 import UIKit
 import CoreMotion
+import AVFoundation
 
 struct TrainingView: View {
     
     @StateObject var viewModel = ViewModel()
+    @State private var synthesizer = AVSpeechSynthesizer()
     
     var body: some View {
         GeometryReader { geometry in
@@ -29,10 +31,10 @@ struct TrainingView: View {
                         .foregroundStyle(Color.color2)
                     
                     if let currentFrame = viewModel.currentFrame {
-                                           Image(decorative: currentFrame, scale: 1, orientation: Image.Orientation.left)
-                                               .resizable()
-                                               .scaledToFit()
-                                               .frame(width: 350, height: 400)
+                        Image(decorative: currentFrame, scale: 1, orientation: Image.Orientation.left)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 350, height: 400)
                         
                         Rectangle()
                             .frame(width: 300, height: 1)
@@ -102,8 +104,26 @@ struct TrainingView: View {
             }
         }
     }
+    
+    func provideFeedback(bpm: Int) {
+        var message = ""
+        if bpm < 100 {
+            message = "Too slow. Speed up."
+        } else if bpm > 120 {
+            message = "Too fast. Slow down."
+        } else {
+            message = "Good pace. Keep going."
+        }
+        
+        let utterance = AVSpeechUtterance(string: message)
+        utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+        utterance.rate = 0.5
+        synthesizer.speak(utterance)
+    }
 }
 
-#Preview {
-    TrainingView()
+struct TrainingView_Previews: PreviewProvider {
+    static var previews: some View {
+        TrainingView()
+    }
 }

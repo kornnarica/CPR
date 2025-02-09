@@ -54,6 +54,7 @@ struct InstructionView: View {
     @State private var startCPR = false
     @State private var current: Int = 0
     @State private var synthesizer = AVSpeechSynthesizer()
+    var bystanders: Int
     
     var steps: [Step] = [
         Step(image: "cpr1", description: "Call for help from everyone"),
@@ -66,60 +67,57 @@ struct InstructionView: View {
         ZStack {
             Color.colorBackground
                 .ignoresSafeArea()
-            
-            VStack {
-                TabView(selection: $current) {
-                    ForEach(0..<steps.count, id: \.self) { i in
-                        VStack {
-                            InstructionCardView(step: steps[i], order: i)
-                                .padding(.bottom)
+            TabView(selection: $current) {
+                ForEach(0..<steps.count, id: \.self) { i in
+                    VStack {
+                        InstructionCardView(step: steps[i], order: i)
+                            .padding(.bottom)
+                        
+                        HStack {
+                            Button {
+                                current -= 1
+                                speakStep(current) // Speak when navigating back
+                            } label: {
+                                Text("< Back")
+                                    .padding()
+                                    .foregroundStyle(Color.colorContrast)
+                                    .font(.title3)
+                            }
+                            .frame(width: 100, height: 50)
+                            .background(Color.colorText2)
+                            .cornerRadius(15)
+                            .opacity(current == 0 ? 0.2 : 1)
+                            .disabled(current == 0)
                             
-                            HStack {
-                                Button {
-                                    current -= 1
-                                    speakStep(current) // Speak when navigating back
-                                } label: {
-                                    Text("< Back")
+                            Button {
+                                if current == 0 || current == 1 || current == 2{
+                                    current += 1
+                                    speakStep(current) // Speak when moving to next step
+                                    //                                } else if current == 2{
+                                    // Placeholder for any future action
+                                }
+                            } label: {
+                                if current == 3 {
+                                    Button(action: { startCPR = true }) {
+                                        Text("Start CPR")
+                                            .padding()
+                                            .foregroundStyle(Color.colorContrast)
+                                            .background(Color.colorText2)
+                                            .cornerRadius(15)
+                                            .frame(width: 120, height: 50)
+                                            .fixedSize(horizontal: true, vertical: false)
+                                    }
+                                    NavigationLink("", destination: CprView(bystanders: bystanders), isActive: $startCPR)
+                                } else {
+                                    Text("Next >")
                                         .padding()
                                         .foregroundStyle(Color.colorContrast)
                                         .font(.title3)
                                 }
-                                .frame(width: 100, height: 50)
-                                .background(Color.colorText2)
-                                .cornerRadius(15)
-                                .opacity(current == 0 ? 0.2 : 1)
-                                .disabled(current == 0)
-                                
-                                Button {
-                                    if current == 0 || current == 1 || current == 2{
-                                        current += 1
-                                        speakStep(current) // Speak when moving to next step
-                                        //                                } else if current == 2{
-                                        // Placeholder for any future action
-                                    }
-                                } label: {
-                                    if current == 3 {
-                                        Button(action: { startCPR = true }) {
-                                            Text("Start CPR")
-                                                .padding()
-                                                .foregroundStyle(Color.colorContrast)
-                                                .background(Color.colorText2)
-                                                .cornerRadius(15)
-                                                .frame(width: 120, height: 50)
-                                                .fixedSize(horizontal: true, vertical: false)
-                                        }
-                                        NavigationLink("", destination: CprView(), isActive: $startCPR)
-                                    } else {
-                                        Text("Next >")
-                                            .padding()
-                                            .foregroundStyle(Color.colorContrast)
-                                            .font(.title3)
-                                    }
-                                }
-                                .frame(width: 100, height: 50)
-                                .background(Color.colorText2)
-                                .cornerRadius(15)
                             }
+                            .frame(width: 100, height: 50)
+                            .background(Color.colorText2)
+                            .cornerRadius(15)
                         }
                     }
                 }
@@ -144,5 +142,5 @@ struct InstructionView: View {
 }
 
 #Preview {
-    InstructionView()
+    InstructionView(bystanders: 1)
 }

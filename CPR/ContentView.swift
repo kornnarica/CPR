@@ -231,8 +231,8 @@ struct ContentView: View {
                         .padding(10)
                     
                     Button(action: { goToInstruction = true }) {
-                        Text("Instructions")
-                            .foregroundStyle(.white)
+                        Text("Continue")
+                            .foregroundStyle(Color.colorBackground)
                             .fontWeight(.bold)
                             .frame(width: 300, height: 100)
                             .background(Color.color1)
@@ -240,7 +240,7 @@ struct ContentView: View {
                     }
                 }
                 
-                NavigationLink("", destination: InstructionView(), isActive: $goToInstruction)
+                NavigationLink("", destination: InstructionView(bystanders: getByStanders()), isActive: $goToInstruction)
                     .padding(10)
             }
             if showAED {
@@ -249,7 +249,16 @@ struct ContentView: View {
             }
         }
     }
+    
+    func getByStanders() -> Int{
+        if selectBystanders == "Alone"{
+            return 1
+        }else{
+            return 2
+        }
+    }
 }
+
 
 #Preview {
     ContentView()

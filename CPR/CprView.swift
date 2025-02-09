@@ -35,11 +35,11 @@ var audioPlayer: AVAudioPlayer?
 
 struct CprView: View {
     @State private var AEDArrives = false
-    @State private var minute = 2
-    @State private var second = 0
+    @State private var minute = 0
+    @State private var second = 20
     @State private var timerDisplay = ""
     @State private var timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    @State private var blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect() //15
+    @State private var blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
     @State private var beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
     @State private var showButton = false
     @State private var buttonTimer = 15
@@ -48,224 +48,239 @@ struct CprView: View {
     @State private var mouthBlowMode = false
     @State private var mouthBlowModeTimer = Timer.publish(every: 10, on: .main, in: .common)
     @State private var showAlert = false
+    var bystanders: Int
+
     
     let synthesizer = AVSpeechSynthesizer()
     var body: some View {
-        ZStack {
-            Color.colorBackground
-                .ignoresSafeArea()
-            
-            VStack {
+            ZStack {
+                Color.colorBackground
+                    .ignoresSafeArea()
+                
                 VStack {
-                    
-                    Rectangle()
-                        .frame(width: 300, height: 1)
-                        .foregroundStyle(Color.color2)
-                        .padding(5)
-                        .padding(.top, 100)
-                    
-                    Rectangle()
-                        .frame(width: 300, height: 1)
-                        .foregroundStyle(Color.color2)
-                    
-                    Text(timerDisplay)
-                        .font(.custom("renner", size: 40))
-                        .bold()
-                        .foregroundStyle(Color.colorText1)
-                        .onReceive(timer) { _ in
-                            if second == 0 && minute != 0 {
-                                minute -= 1
-                                second = 59
-                            }else if second == 8 && minute == 0{
-                                let utterance = AVSpeechUtterance(string: "prepare to Change person")
-                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
-                                utterance.rate = 0.5
-                                
-                                synthesizer.speak(utterance)
-                                second -= 1
-                                
-                            } else if second == 0 && minute == 0 {
-                                let utterance = AVSpeechUtterance(string: "Change person")
-                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
-                                utterance.rate = 0.5
-                                
-                                synthesizer.speak(utterance)
-                                
-                                timer.upstream.connect().cancel()
-                                audioPlayer?.stop()
-                                
-                                showAlert = true
-                                
-
-                            } else {
-                                second -= 1
-                            }
-                            if second / 10 == 0 {
-                                timerDisplay = "0\(minute):0\(second)"
-                            } else {
-                                timerDisplay = "0\(minute):\(second)"
-                            }
-                        }
-                    
-                        .onReceive(blowTimer) { _ in
-                            if second <= 10 && minute == 0{
-                                blowTimer.upstream.connect().cancel()
-                            }else{
-                                withAnimation {
-                                    self.showButton = true
-                                    
-                                    let utterance = AVSpeechUtterance(string: "Give 2 mouth blows")
+                    VStack {
+                        
+                        Rectangle()
+                            .frame(width: 300, height: 1)
+                            .foregroundStyle(Color.color2)
+                            .padding(5)
+                            .padding(.top, 100)
+                        
+                        Rectangle()
+                            .frame(width: 300, height: 1)
+                            .foregroundStyle(Color.color2)
+                        
+                        Text(timerDisplay)
+                            .font(.custom("renner", size: 40))
+                            .bold()
+                            .foregroundStyle(Color.colorText1)
+                            .onReceive(timer) { _ in
+                                if second == 0 && minute != 0 {
+                                    minute -= 1
+                                    second = 59
+                                }else if second == 8 && minute == 0{
+                                    let utterance = AVSpeechUtterance(string: "prepare to Change person")
                                     utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
-                                    
                                     utterance.rate = 0.5
                                     
                                     synthesizer.speak(utterance)
+                                    second -= 1
+                                    
+                                } else if second == 0 && minute == 0{
+                                    timer.upstream.connect().cancel()
+                                    audioPlayer?.stop()
+                                    
+                                    if bystanders == 1{
+                                        showAlert = true
+                                    }else{
+                                        let utterance = AVSpeechUtterance(string: "Change person")
+                                        utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                        utterance.rate = 0.5
+                                        
+                                        synthesizer.speak(utterance)
+                                    }
+                                    
+                                    
+                                } else {
+                                    second -= 1
                                 }
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                                if second / 10 == 0 {
+                                    timerDisplay = "0\(minute):0\(second)"
+                                } else {
+                                    timerDisplay = "0\(minute):\(second)"
+                                }
+                            }
+                        
+                            .onReceive(blowTimer) { _ in
+                                if second <= 10 && minute == 0{
+                                    blowTimer.upstream.connect().cancel()
+                                }else{
                                     withAnimation {
-                                        self.showButton = false
+                                        self.showButton = true
+                                        
+                                        let utterance = AVSpeechUtterance(string: "Give 2 mouth blows")
+                                        utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                        
+                                        utterance.rate = 0.5
+                                        
+                                        synthesizer.speak(utterance)
+                                    }
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                                        withAnimation {
+                                            self.showButton = false
+                                        }
                                     }
                                 }
+                                
                             }
-                            
-                        }
-                        .onReceive(beatTimer) { _ in
-                            if second == 0 && minute == 0{
-                                beatTimer.upstream.connect().cancel()
-                            }else{
-                                beatCount += 1
-                            }
-                        }
-                    
-                    if minute == 0 && second == 0 {
-                        Button("Change Person"){
-                            minute = 2
-                            second = 0
-                            timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-                            audioPlayer?.play()
-                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
-                            blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
-                            beatCount = 0
-                        }
-                        .foregroundStyle(Color.colorBackground)
-                        .frame(width: 175,height: 50)
-                        .background(Color.color3)
-                        .cornerRadius(25)
-                    }
-                }
-                .frame(height: 100)
-                
-                Spacer()
-                
-                if mouthBlowMode == false {
-                    ZStack(alignment: .center) {
-                        ForEach(1..<5) { i in
-                            Circle()
-                                .frame(width: CGFloat(250 - (i * 30)), height: CGFloat(250 - (i * 30)))
-                                .foregroundStyle(Color.color2)
-                                .phaseAnimator(AnimationState.allCases) { content, state in
-                                    content
-                                        .scaleEffect(state.size)
-                                        .opacity(state.opacity)
-                                } animation: { state in
-                                    return .easeInOut.speed(0.8)
+                            .onReceive(beatTimer) { _ in
+                                if second == 0 && minute == 0{
+                                    beatTimer.upstream.connect().cancel()
+                                }else{
+                                    beatCount += 1
                                 }
-                        }
+                            }
                         
-                        
-                        Text("\(beatCount)")
-                            .font(.system(size: 80))
+                        if minute == 0 && second == 0 && bystanders > 1{
+                            Button("Change Person"){
+                                minute = 2
+                                second = 0
+                                timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+                                audioPlayer?.play()
+                                beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+                                blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                                beatCount = 0
+                            }
                             .foregroundStyle(Color.colorBackground)
-                            .bold()
+                            .frame(width: 175,height: 50)
+                            .background(Color.color3)
+                            .cornerRadius(25)
+                        }
                     }
                     .frame(height: 100)
-                    .transition(.push(from: .trailing))
                     
-                } else {
-                    Image("cprMouthBlow")
-                        .resizable()
-                        .frame(width: 300,height: 300)
-                        .transition(.push(from: .trailing))
-                        .onReceive(mouthBlowModeTimer) { _ in
-                            withAnimation {
-                                mouthBlowMode = false
+                    Spacer()
+                    
+                    if mouthBlowMode == false {
+                        ZStack(alignment: .center) {
+                            ForEach(1..<5) { i in
+                                Circle()
+                                    .frame(width: CGFloat(250 - (i * 30)), height: CGFloat(250 - (i * 30)))
+                                    .foregroundStyle(Color.color2)
+                                    .phaseAnimator(AnimationState.allCases) { content, state in
+                                        content
+                                            .scaleEffect(state.size)
+                                            .opacity(state.opacity)
+                                    } animation: { state in
+                                        return .easeInOut.speed(0.8)
+                                    }
                             }
-                            mouthBlowModeTimer.connect().cancel()
-                            timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-                            audioPlayer?.play()
-                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
-                            blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                            
+                            
+                            Text("\(beatCount)")
+                                .font(.system(size: 80))
+                                .foregroundStyle(Color.colorBackground)
+                                .bold()
                         }
-                }
-                
-                Spacer()
-                
-                if showButton {
-                    Button("2 Mouth Blows (Optional)") {
-                        withAnimation {
-                            mouthBlowMode = true
-                        }
-
-                        mouthBlowModeTimer = Timer.publish(every: 10, on: .main, in: .common)
-                        mouthBlowModeTimer.connect()
-
+                        .frame(height: 100)
+                        .transition(.push(from: .trailing))
                         
-                        beatCount = 0
-                        timer.upstream.connect().cancel()
-                        beatTimer.upstream.connect().cancel()
-                        blowTimer.upstream.connect().cancel()
-                        audioPlayer?.stop()
-                        
-//                        DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
-//                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
-//                            playSound(sound: "metronome", type: "wav")
-//                        }
-                        
-                        withAnimation {
-                            self.showButton = false
-                        }
+                    } else {
+                        Image("cprMouthBlow")
+                            .resizable()
+                            .frame(width: 300,height: 300)
+                            .transition(.push(from: .trailing))
+                            .onReceive(mouthBlowModeTimer) { _ in
+                                withAnimation {
+                                    mouthBlowMode = false
+                                }
+                                mouthBlowModeTimer.connect().cancel()
+                                timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+                                audioPlayer?.play()
+                                beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+                                blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                            }
                     }
-                    .foregroundStyle(Color.colorBackground)
-                    .font(.custom("renner", size: 30))
-                    .bold()
-                    .padding()
-                    .background(Color.color3)
-                    .cornerRadius(40)
-                    .transition(.scale)
-                }
-                
-                HStack {
-                    Button {
-                        AEDArrives = true
-                    } label: {
-                        Text("AED arrives")
-                            .foregroundStyle(Color.colorText1)
-                            .font(.title)
-                            .bold()
+                    
+                    Spacer()
+                    
+                    if showButton {
+                        Button("2 Mouth Blows (Optional)") {
+                            withAnimation {
+                                mouthBlowMode = true
+                            }
+                            
+                            mouthBlowModeTimer = Timer.publish(every: 10, on: .main, in: .common)
+                            mouthBlowModeTimer.connect()
+                            
+                            
+                            beatCount = 0
+                            timer.upstream.connect().cancel()
+                            beatTimer.upstream.connect().cancel()
+                            blowTimer.upstream.connect().cancel()
+                            audioPlayer?.stop()
+                            
+                            //                        DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
+                            //                            beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+                            //                            playSound(sound: "metronome", type: "wav")
+                            //                        }
+                            
+                            withAnimation {
+                                self.showButton = false
+                            }
+                        }
+                        .foregroundStyle(Color.colorBackground)
+                        .font(.custom("renner", size: 30))
+                        .bold()
+                        .padding()
+                        .background(Color.color3)
+                        .cornerRadius(40)
+                        .transition(.scale)
                     }
-                    NavigationLink("", destination: AEDArrivesView(), isActive: $AEDArrives)
+                    
+                    HStack {
+                        Button {
+                            AEDArrives = true
+                        } label: {
+                            Text("AED arrives")
+                                .foregroundStyle(Color.colorText1)
+                                .font(.title)
+                                .bold()
+                        }
+                        NavigationLink("", destination: AEDArrivesView(), isActive: $AEDArrives)
+                    }
                 }
             }
-        }
-        .alert("CALL FOR HELP", isPresented: $showAlert, actions: {
-            Button("OK"){
-                minute = 2
-                second = 0
+            .alert("CALL FOR HELP", isPresented: $showAlert, actions: {
+                Button("OK"){
+                    minute = 2
+                    second = 0
+                    timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+                    audioPlayer?.play()
+                    beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
+                    blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
+                    beatCount = 0
+                }
+            })
+            .onAppear {
+                timerDisplay = "0\(minute):0\(second)"
+                playSound(sound: "metronome", type: "wav")
                 timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
                 audioPlayer?.play()
                 beatTimer = Timer.publish(every: 60/120, on: .main, in: .common).autoconnect()
                 blowTimer = Timer.publish(every: 15, on: .main, in: .common).autoconnect()
-                beatCount = 0
             }
-        })
-        .onAppear {
-            timerDisplay = "0\(minute):0\(second)"
-            playSound(sound: "metronome", type: "wav")
-        }
-        .onDisappear {
-            audioPlayer?.stop()
-            blowTimer.upstream.connect().cancel()
-        }
+            .onDisappear {
+                minute = 2
+                second = 0
+                beatCount = 0
+                timer.upstream.connect().cancel()
+                beatTimer.upstream.connect().cancel()
+                blowTimer.upstream.connect().cancel()
+                audioPlayer?.stop()
+            }
+        
+        
     }
     
     func playSound(sound: String, type: String) {
@@ -285,5 +300,5 @@ struct CprView: View {
 }
 
 #Preview {
-    CprView()
+    CprView(bystanders: 1)
 }

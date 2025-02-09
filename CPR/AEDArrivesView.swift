@@ -20,7 +20,7 @@ struct AEDArrivesView: View {
                     .frame(width: 300, height: 1)
                     .foregroundStyle(Color.color2)
                 
-                Text("Open CPR Box")
+                Text("Open AED Box")
                     .font(.custom("renner", size: 35))
                     .bold()
                 
@@ -60,6 +60,5 @@ struct AEDArrivesView: View {
 
 
 #Preview {
-//    AEDArrivesView(showButton: .constant(true))
     AEDArrivesView()
 }
