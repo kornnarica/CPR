@@ -42,6 +42,7 @@ struct InstructionCardView: View {
                 .foregroundStyle(Color.colorText1)
                 .font(.custom("Renner", size: 30))
                 .bold()
+                .padding(10)
             
             Text(step.description)
                 .foregroundStyle(Color.colorText2)
@@ -84,7 +85,7 @@ struct InstructionView: View {
                                     current -= 1
                                     speakStep(current) // Speak when navigating back
                                 } label: {
-                                    Text("< Back")
+                                    Text("Back")
                                         .padding()
                                         .foregroundStyle(Color.colorContrast)
                                         .font(.title3)
@@ -98,9 +99,7 @@ struct InstructionView: View {
                                 Button {
                                     if current == 0 || current == 1 || current == 2{
                                         current += 1
-                                        speakStep(current) // Speak when moving to next step
-                                        //                                } else if current == 2{
-                                        // Placeholder for any future action
+                                        speakStep(current)
                                     }
                                 } label: {
                                     if current == 3 {
@@ -121,7 +120,7 @@ struct InstructionView: View {
                                         }
                                        
                                     } else {
-                                        Text("Next >")
+                                        Text("Next")
                                             .padding()
                                             .foregroundStyle(Color.colorContrast)
                                             .font(.title3)

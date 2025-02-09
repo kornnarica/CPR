@@ -9,8 +9,8 @@ import SwiftUI
 
 struct findAEDView: View {
     @Binding var showAED: Bool
-    @State private var selectedText: String? // Store the selected button text
-    @State private var navigate = false      // Control navigation
+    @State private var selectedText: String?
+    @State private var navigate = false
 
     var body: some View {
         NavigationStack {
@@ -19,10 +19,10 @@ struct findAEDView: View {
                     .ignoresSafeArea()
                 
                 VStack {
-                    VStack(spacing: 30) {
+                    VStack(spacing: 20) {
                         title
                         findBoth
-                        HStack(spacing: 20) {
+                        HStack(spacing: 20){
                             findAED
                             findPerson
                         }
@@ -52,7 +52,7 @@ struct findAEDView: View {
 private extension findAEDView {
     var title: some View {
         Text("Find Assistance")
-            .font(.system(size: 36))
+            .font(.custom("renner", size: 36))
             .bold()
             .foregroundColor(Color.colorBackground)
             .padding(.bottom, 20)
@@ -60,37 +60,40 @@ private extension findAEDView {
 
     var findBoth: some View {
         Button(action: {
-            navigateToPage(with: "Find AED and Person to do CPR")
+            navigateToPage(with: "Find an AED and a trained person to do CPR")
         }) {
-            Text("Find AED and Person to do CPR")
+            Text("Find an AED and a trained person to do CPR")
                 .frame(maxWidth: .infinity, maxHeight: 100)
+                .font(.custom("renner", size: 20))
                 .background(Color.color1)
-                .foregroundColor(.white)
-                .cornerRadius(50)
+                .foregroundColor(Color.colorBackground)
+                .cornerRadius(30)
         }
     }
 
     var findAED: some View {
         Button(action: {
-            navigateToPage(with: "Find AED")
+            navigateToPage(with: "Locate an AED")
         }) {
-            Text("Find AED")
-                .frame(width: 120, height: 70)
+            Text("Locate an AED")
+                .frame(width: 150, height: 100)
+                .font(.custom("renner", size: 18))
                 .background(Color.color1)
-                .foregroundColor(.white)
-                .cornerRadius(12)
+                .foregroundColor(Color.colorBackground)
+                .cornerRadius(30)
         }
     }
 
     var findPerson: some View {
         Button(action: {
-            navigateToPage(with: "Find Person")
+            navigateToPage(with: "Find a CPR-trained person")
         }) {
-            Text("Find Person")
-                .frame(width: 120, height: 70)
+            Text("Find a CPR-trained person")
+                .frame(width: 150, height: 100)
+                .font(.custom("renner", size: 18))
                 .background(Color.color1)
-                .foregroundColor(.white)
-                .cornerRadius(12)
+                .foregroundColor(Color.colorBackground)
+                .cornerRadius(30)
         }
     }
 

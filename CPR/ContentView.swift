@@ -63,7 +63,7 @@ struct ContentView: View {
                     showAED = true
                     
                 } label: {
-                    Text("Find Help")
+                    Text("Find Assistance")
                         .font(.title3)
                         .bold()
                         .frame(width: 150, height: 75)

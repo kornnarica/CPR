@@ -26,12 +26,12 @@ struct NoInternetView: View {
                     .padding(.bottom, 10)
                 
                 Text(selectedText)
-                    .font(.custom("Renner", size:selectedText == "Find AED and Person to do CPR" ? 28 : 40))
+                    .font(.custom("Renner", size:selectedText == "Find an AED and a trained person to do CPR" ? 28 : 40))
                     .foregroundColor(Color.colorBackground)
                     .fontWeight(.bold)
-                    .frame(width: 300, height: selectedText == "Find AED and Person to do CPR" ? 120 : 100)
+                    .frame(width: selectedText == "Find an AED and a trained person to do CPR" ? 350 : 300, height: selectedText == "Find an AED and a trained person to do CPR" ? 120 : 100)
                     .background(Color.color2)
-                    .cornerRadius(50)
+                    .cornerRadius(30)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.6)
@@ -54,8 +54,8 @@ struct NoInternetView: View {
                 
                 Text("Since my app cannot access the internet, You are unable to use this function as intended. This function would only be effective if you are connected to the internet and would be able to seek assistance from other users who have this app installed on their devices.")
                     .font(.custom("Renner", size: 20))
+                    .frame(width: 300,height: 200)
                     .foregroundColor(Color.colorText1)
-                    .frame(width: 300,height: .infinity)
                     .multilineTextAlignment(.center)
                 
                 Rectangle()
@@ -68,5 +68,5 @@ struct NoInternetView: View {
 }
 
 #Preview {
-    NoInternetView(selectedText: "Find Person")
+    NoInternetView(selectedText: "Find an AED and a trained person to do CPR")
 }
