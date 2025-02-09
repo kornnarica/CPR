@@ -77,31 +77,35 @@ struct TrainingView: View {
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
-                        .padding(10)
-                    
-                    Text("Feedback")
-                        .font(.custom("Renner",size: 30))
-                        .foregroundStyle(Color.colorBackground)
-                    
-                    ZStack{
-                        Rectangle()
-                            .frame(width: 300, height: 100)
-                            .cornerRadius(50)
-                            .foregroundStyle(Color.color3)
-                        HStack{
-                            Text(viewModel.cprSpeedFeedback)
-                                .foregroundColor(Color.colorBackground)
-                                .fontWeight(.bold)
-                                .frame(width: 300, height: 100)
-                                .background(Color.color3)
-                                .cornerRadius(50)
-                        }
-                    }
+
+                    Text(viewModel.cprSpeedFeedback)
+                        .foregroundColor(Color.colorBackground)
+                        .fontWeight(.bold)
+                        .frame(width: 300, height: 100)
+                        .background(
+                            getColor(for: viewModel.cprSpeedFeedback)
+                        )
+                        .cornerRadius(50)
+                        .padding(5)
+
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
+
+
                 }
             }
+        }
+    }
+    
+    func getColor(for feedback: String) -> Color {
+        switch feedback {
+        case "Good pace. Keep going.":
+            return Color.green
+        case "Too slow. Speed up.", "Too fast. Slow down.":
+            return Color.color1
+        default:
+            return Color.color3
         }
     }
     
@@ -114,6 +118,9 @@ struct TrainingView: View {
         } else {
             message = "Good pace. Keep going."
         }
+        
+        // Update the ViewModel to trigger UI changes
+        viewModel.cprSpeedFeedback = message
         
         let utterance = AVSpeechUtterance(string: message)
         utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")

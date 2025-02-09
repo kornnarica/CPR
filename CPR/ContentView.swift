@@ -66,12 +66,18 @@ struct ContentView: View {
                     Text("Find Assistance")
                         .font(.title3)
                         .bold()
-                        .frame(width: 150, height: 75)
-                        .background(Color.colorText1)
+                        .frame(width: 175, height: 75)
+                        .background(Color.color3)
                         .cornerRadius(20)
                         .foregroundStyle(Color.colorBackground)
+                        .padding(.top,100)
+                        .padding(.bottom,5)
                 }
-                .padding(.bottom, 100)
+                
+                Rectangle()
+                    .frame(width: 300, height: 1)
+                    .foregroundStyle(Color.color2)
+                    .padding(10)
                 
                 Text("What's Happening?")
                     .font(.system(size: 30))
@@ -217,7 +223,7 @@ struct ContentView: View {
                         synthesizer.speak(utterance)
                     } label: {
                         Text("Call Ambulance")
-                            .font(.title2)
+                            .font(.custom("renner", size: 25))
                             .bold()
                             .frame(width: 300, height: 75)
                             .background(Color.colorText1)
@@ -232,12 +238,19 @@ struct ContentView: View {
                     
                     Button(action: { goToInstruction = true }) {
                         Text("Continue")
+                            .bold()
                             .foregroundStyle(Color.colorBackground)
                             .fontWeight(.bold)
+                            .font(.custom("renner", size: 30))
                             .frame(width: 300, height: 100)
                             .background(Color.color1)
                             .cornerRadius(10)
                     }
+                    Rectangle()
+                        .frame(width: 300, height: 1)
+                        .foregroundStyle(Color.color2)
+                        .padding(10)
+                        .padding(.bottom,20)
                 }
                 
                 NavigationLink("", destination: InstructionView(bystanders: getByStanders()), isActive: $goToInstruction)
