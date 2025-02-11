@@ -224,6 +224,10 @@ struct ContentView: View {
                             .cornerRadius(20)
                             .foregroundStyle(Color.colorBackground)
                     }
+                    NavigationLink("", destination: CallAmbulanceView(selectGender: selectGender, selectAge: selectAge, selectPatients: selectPatients, selectCondition: selectCondition, selectBystanders: selectBystanders), isActive: $callAmbulance)
+                                            .padding(10)
+                                        
+                        .padding(10)
                     
                     Rectangle()
                         .frame(width: 300, height: 1)
