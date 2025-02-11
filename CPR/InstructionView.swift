@@ -19,7 +19,6 @@ struct InstructionCardView: View {
     
     var body: some View {
         VStack {
-            
             Text("Instructions")
                 .font(.custom("Renner", size: 55))
                 .bold()
@@ -48,7 +47,6 @@ struct InstructionCardView: View {
                 .foregroundStyle(Color.colorText2)
                 .font(.custom("Renner", size: 20))
         }
-        
     }
 }
 
@@ -68,6 +66,9 @@ struct InstructionView: View {
         Step(image: "cpr4", description: "Adjust your own position.")
     ]
     
+    // Define the corner radius ratio (based on a width of 300 and a corner radius of 20)
+    private let cornerRadiusRatio: CGFloat = 20.0 / 300.0
+    
     var body: some View {
         ZStack {
             Color.colorBackground
@@ -81,6 +82,7 @@ struct InstructionView: View {
                                 .padding(.bottom)
                             
                             HStack {
+                                // Back Button
                                 Button {
                                     current -= 1
                                     speakStep(current) // Speak when navigating back
@@ -92,33 +94,32 @@ struct InstructionView: View {
                                 }
                                 .frame(width: 100, height: 50)
                                 .background(Color.colorText2)
-                                .cornerRadius(15)
+                                .cornerRadius(100 * cornerRadiusRatio)  // 100 * (20/300) ≈ 6.67
                                 .opacity(current == 0 ? 0.2 : 1)
                                 .disabled(current == 0)
                                 
+                                // Next Button (or Start CPR when on the last step)
                                 Button {
-                                    if current == 0 || current == 1 || current == 2{
+                                    if current == 0 || current == 1 || current == 2 {
                                         current += 1
                                         speakStep(current)
                                     }
                                 } label: {
                                     if current == 3 {
+                                        // Nested Start CPR Button when on the last step
                                         Button(action: {
                                             startTimer = Timer.publish(every: 0.5, on: .main, in: .common)
                                             startTimer.connect()
                                             prepareCPR = true
-                                            
                                         }) {
-                                            
                                             Text("Start CPR")
                                                 .padding()
                                                 .foregroundStyle(Color.colorContrast)
                                                 .background(Color.colorText2)
-                                                .cornerRadius(15)
+                                                .cornerRadius(120 * cornerRadiusRatio)  // 120 * (20/300) ≈ 8
                                                 .frame(width: 120, height: 50)
                                                 .fixedSize(horizontal: true, vertical: false)
                                         }
-                                        
                                     } else {
                                         Text("Next")
                                             .padding()
@@ -128,17 +129,18 @@ struct InstructionView: View {
                                 }
                                 .frame(width: 100, height: 50)
                                 .background(Color.colorText2)
-                                .cornerRadius(15)
+                                .cornerRadius(100 * cornerRadiusRatio)  // 100 * (20/300) ≈ 6.67
                             }
                         }
                     }
                 }
-            }else{
+            } else {
+                // Countdown and transition to CPR View
                 Text("\(countdown)")
                     .onReceive(startTimer) { _ in
                         if countdown > 0 {
                             playSound(sound: "metronome", type: "wav")
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2){
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                                 countdown -= 1
                             }
                         } else if countdown == 0 {
@@ -146,7 +148,6 @@ struct InstructionView: View {
                             startTimer.connect().cancel()
                         }
                     }
-                
                     .font(.custom("renner", size: 200))
                     .fontWeight(.bold)
                     .foregroundColor(Color.colorBackground)
@@ -154,7 +155,7 @@ struct InstructionView: View {
                     .background(
                         Circle()
                             .scaledToFit()
-                            .frame(width: 300,height: 300)
+                            .frame(width: 300, height: 300)
                             .foregroundStyle(Color.color1)
                     )
                 
@@ -168,11 +169,9 @@ struct InstructionView: View {
             prepareCPR = false
             startCPR = false
             current = 0
-            
         }
         .tabViewStyle(.page(indexDisplayMode: .always))
         .indexViewStyle(.page(backgroundDisplayMode: .always))
-        
     }
     
     // Function to speak the current step
@@ -192,7 +191,6 @@ struct InstructionView: View {
                 audioPlayer?.enableRate = true
                 audioPlayer?.rate = 1.2
                 audioPlayer?.play()
-                
             } catch {
                 print("ERROR")
             }

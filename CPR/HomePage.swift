@@ -10,9 +10,10 @@ import SwiftUI
 struct HomePage: View {
     @State private var goToTrain = false
     @State private var goToRescue = false
+    private let cornerRadiusRatio: CGFloat = 20.0 / 300.0
     
     var body: some View {
-        ZStack{
+        ZStack {
             Color.colorBackground
                 .ignoresSafeArea()
             
@@ -30,18 +31,19 @@ struct HomePage: View {
                 Image("appLogo")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 300,height: 250)
+                    .frame(width: 300, height: 250)
                 
                 Button(action: { goToTrain = true }) {
                     Text("Training Mode")
                         .font(.custom("Renner", size: 23))
                         .foregroundColor(Color.colorBackground)
                         .fontWeight(.bold)
-                        .frame(width: 300,height: 100)
+                        .frame(width: 300, height: 100)
                         .background(Color.color3)
-                        .cornerRadius(50)
+                        // Compute the corner radius based on the width using the defined ratio
+                        .cornerRadius(300 * cornerRadiusRatio)
                 }
-                NavigationLink("", destination:  TrainingView(), isActive: $goToTrain)
+                NavigationLink("", destination: TrainingView(), isActive: $goToTrain)
                     .padding(10)
                 
                 Button(action: { goToRescue = true }) {
@@ -49,22 +51,18 @@ struct HomePage: View {
                         .font(.custom("Renner", size: 23))
                         .foregroundColor(Color.colorBackground)
                         .fontWeight(.bold)
-                        .frame(width: 300,height: 100)
+                        .frame(width: 300, height: 100)
                         .background(Color.color1)
-                        .cornerRadius(50)
+                        .cornerRadius(300 * cornerRadiusRatio)
                 }
-                
             }
             
-            NavigationLink("", destination:  ContentView(), isActive: $goToRescue)
+            NavigationLink("", destination: ContentView(), isActive: $goToRescue)
                 .padding(10)
         }
         .navigationBarHidden(true)
-        
     }
-    
 }
-
 
 #Preview {
     HomePage()
