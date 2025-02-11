@@ -53,8 +53,6 @@ struct ContentView: View {
     let condition = ["Breathing", "Gasping", "Not Breathing"]
     let bystanders = ["Alone", "2-5", "6+"]
     
-    // Define the corner radius ratio based on the "Call Ambulance" button:
-    // width = 300, cornerRadius = 20, so the ratio is 20/300.
     let cornerRadiusRatio: CGFloat = 20.0 / 300.0
     
     var body: some View {
@@ -63,8 +61,7 @@ struct ContentView: View {
                 .ignoresSafeArea()
             
             VStack {
-                // "Find Assistance" Button:
-                // Width: 175 -> corner radius = 175 * cornerRadiusRatio ≈ 11.67
+                // "Find Assistance" Button
                 Button {
                     showAED = true
                 } label: {
@@ -95,7 +92,6 @@ struct ContentView: View {
                     .padding(10)
                 
                 VStack(spacing: 20) {
-                    
                     // Gender Section
                     HStack(alignment: .center, spacing: 10) {
                         Text("Gender:")
@@ -130,7 +126,7 @@ struct ContentView: View {
                         }
                     }
                     
-                    // Patients Section (Two-line layout)
+                    // Patients Section
                     HStack(alignment: .top, spacing: 10) {
                         Text("Patients:")
                             .font(.system(size: 25))
@@ -166,7 +162,7 @@ struct ContentView: View {
                         }
                     }
                     
-                    // Condition Section (Two-line layout)
+                    // Condition Section
                     HStack(alignment: .top, spacing: 10) {
                         Text("Condition:")
                             .font(.system(size: 25))
@@ -203,7 +199,7 @@ struct ContentView: View {
                         }
                     }
                     
-                    // Bystander Section (Two-line layout)
+                    // Bystander Section
                     HStack(alignment: .top, spacing: 10) {
                         Text("Bystander:")
                             .font(.system(size: 25))
@@ -241,8 +237,7 @@ struct ContentView: View {
                         }
                     }
                     
-                    // "Call Ambulance" Button:
-                    // Width: 300 -> corner radius = 300 * cornerRadiusRatio = 20
+                    // "Call Ambulance" Button
                     Button(action: { callAmbulance = true }) {
                         Text("Call Ambulance")
                             .font(.custom("renner", size: 25))
@@ -252,7 +247,13 @@ struct ContentView: View {
                             .cornerRadius(300 * cornerRadiusRatio)
                             .foregroundStyle(Color.colorBackground)
                     }
-                    NavigationLink("", destination: CallAmbulanceView(selectGender: "", selectAge: "", selectPatients: "", selectCondition: "", selectBystanders: ""), isActive: $callAmbulance)
+                    NavigationLink("", destination: CallAmbulanceView(
+                                    selectGender: selectGender,
+                                    selectAge: selectAge,
+                                    selectPatients: selectPatients,
+                                    selectCondition: selectCondition,
+                                    selectBystanders: selectBystanders),
+                                   isActive: $callAmbulance)
                         .padding(10)
                     
                     Rectangle()
@@ -260,8 +261,7 @@ struct ContentView: View {
                         .foregroundStyle(Color.color2)
                         .padding(10)
                     
-                    // "Continue" Button:
-                    // Width: 300 -> corner radius = 300 * cornerRadiusRatio = 20
+                    // "Continue" Button
                     Button(action: { goToInstruction = true }) {
                         Text("Continue")
                             .bold()
