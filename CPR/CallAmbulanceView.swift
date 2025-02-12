@@ -51,11 +51,25 @@ struct CallAmbulanceView: View {
                     .foregroundStyle(Color.color2)
                     .padding(10)
                 
-                Text("The button will automatically dial an ambulance (1669) for help, and a voice will play during the call to minimize the need for manual communication \n(You could try by pressing the button here)")
-                    .font(.custom("Renner", size: 20))
-                    .frame(width: 300,height: 200)
-                    .foregroundColor(Color.colorText1)
-                    .multilineTextAlignment(.center)
+                VStack{
+                    Text("The button will automatically dial an ambulance ")
+                        .font(.custom("Renner", size: 20))
+                        .foregroundColor(Color.colorText1) +
+                    Text("(1669)")
+                        .font(.custom("Renner", size: 20))
+                        .foregroundColor(Color.color1) +
+                    Text(" for help, and a voice will play during the call to minimize the need for manual communication \n(You could try by pressing the button here)")
+                        .font(.custom("Renner", size: 20))
+                        .foregroundColor(Color.colorText1)
+                }
+                .frame(width: 300, height: 200)
+                .multilineTextAlignment(.center)
+
+                
+                Rectangle()
+                    .frame(width: 300, height: 1)
+                    .foregroundStyle(Color.color2)
+                    .padding(10)
                 
                 Button {
                     let selections = [
@@ -78,15 +92,10 @@ struct CallAmbulanceView: View {
                         .bold()
                         .padding()
                         .frame(width: 250, height: 50)
-                        .background(Color.red)
-                        .foregroundColor(.white)
+                        .background(Color.color1)
+                        .foregroundColor(Color.colorBackground)
                         .cornerRadius(10)
                 }
-                
-                Rectangle()
-                    .frame(width: 300, height: 1)
-                    .foregroundStyle(Color.color2)
-                    .padding(10)
             }
         }
     }
