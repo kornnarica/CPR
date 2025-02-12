@@ -28,7 +28,7 @@ struct HomePage: View {
                     .frame(width: 300, height: 1)
                     .foregroundStyle(Color.color2)
                 
-                Image("appLogo")
+                Image("AppLogo")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 300, height: 250)

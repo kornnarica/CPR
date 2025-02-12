@@ -13,7 +13,6 @@ struct findAEDView: View {
     @State private var navigate = false
 
     var body: some View {
-        NavigationStack {
             ZStack {
                 Color.black.opacity(0.4)
                     .ignoresSafeArea()
@@ -47,7 +46,7 @@ struct findAEDView: View {
                 }
                 .hidden()
             }
-        }
+        
     }
 }
 
