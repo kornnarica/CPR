@@ -50,12 +50,11 @@ struct CprView: View {
     @State private var showAlert = false
     @State private var showChangePersonButton = false
     @State private var showMouthBlowButton = false
-
+    
     var bystanders: Int
     
     let synthesizer = AVSpeechSynthesizer()
     
-    // Corner radius ratio based on a width of 300 and a corner radius of 20.
     let cornerRadiusRatio: CGFloat = 20.0 / 300.0
     
     var body: some View {
@@ -74,12 +73,21 @@ struct CprView: View {
                         if second == 0 && minute != 0 {
                             minute -= 1
                             second = 59
+                            
                         } else if second == 8 && minute == 0 {
                             let utterance = AVSpeechUtterance(string: "prepare to Change person or call for help")
                             utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
                             utterance.rate = 0.5
                             
                             synthesizer.speak(utterance)
+                            second -= 1
+                            
+                        }else if second == 1 && minute == 1{
+                            let utterance = AVSpeechUtterance(string: "Don't stop doing CPR")
+                            utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                            utterance.rate = 0.5
+                            synthesizer.speak(utterance)
+                            
                             second -= 1
                         } else if second == 0 && minute == 0 {
                             timer.upstream.connect().cancel()
@@ -130,6 +138,10 @@ struct CprView: View {
                             beatCount += 1
                         }
                     }
+                
+                Rectangle()
+                    .frame(width: 300, height: 1)
+                    .foregroundStyle(Color.color2)
                 
                 Spacer()
                 
