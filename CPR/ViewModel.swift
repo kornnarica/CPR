@@ -18,7 +18,7 @@ class ViewModel: ObservableObject {
     @Published var count: Int = 0
     @Published var cameraManager: CameraManager!
     @Published var cprSpeedFeedback: String = "Perform CPR at 100-120 BPM"
-    @Published var cprBPM: String = "0 BPM"  // This will display the BPM speed
+    @Published var cprBPM: String = "0"  // This will display the BPM speed
     var timer: Timer?
     var countSecond = 0
     
@@ -83,7 +83,7 @@ extension ViewModel: VideoProcessingChainDelegate {
         let BPM = (count * 60)/countSecond // Convert interval (seconds) to BPM
         
         // Display the BPM
-        cprBPM = "\(BPM) BPM"
+        cprBPM = "\(BPM)"
         
         // Provide feedback based on the speed
         if BPM < minTargetBPM {
