@@ -22,7 +22,8 @@ struct findAEDView: View {
                     VStack(spacing: 20) {
                         title
                         findBoth
-                        HStack(spacing: 20){
+                        // The two bottom buttons are sized so that 140 + 20 + 140 = 300, matching the top button's width.
+                        HStack(spacing: 20) {
                             findAED
                             findPerson
                         }
@@ -30,6 +31,7 @@ struct findAEDView: View {
                     .padding(.horizontal, 40)
                     .padding(.vertical, 50)
                     .background(Color.color3)
+                    // Use a fixed corner radius of 20 for the container for a consistent look.
                     .clipShape(RoundedRectangle(cornerRadius: 20))
                     .shadow(color: Color.colorBackground.opacity(0.4), radius: 15, x: 0, y: 10)
                     .padding(20)
@@ -63,11 +65,12 @@ private extension findAEDView {
             navigateToPage(with: "Find an AED and a trained person to do CPR")
         }) {
             Text("Find an AED and a trained person to do CPR")
-                .frame(maxWidth: .infinity, maxHeight: 100)
+                // Top button: width = 300, height = 100, with a fixed corner radius of 20.
+                .frame(width: 300, height: 100)
                 .font(.custom("renner", size: 20))
                 .background(Color.color1)
                 .foregroundColor(Color.colorBackground)
-                .cornerRadius(30)
+                .cornerRadius(20)
         }
     }
 
@@ -76,11 +79,12 @@ private extension findAEDView {
             navigateToPage(with: "Locate an AED")
         }) {
             Text("Locate an AED")
-                .frame(width: 150, height: 100)
+                // Bottom button: width = 140, height = 100, with a fixed corner radius of 20.
+                .frame(width: 140, height: 100)
                 .font(.custom("renner", size: 18))
                 .background(Color.color1)
                 .foregroundColor(Color.colorBackground)
-                .cornerRadius(30)
+                .cornerRadius(20)
         }
     }
 
@@ -89,11 +93,12 @@ private extension findAEDView {
             navigateToPage(with: "Find a CPR-trained person")
         }) {
             Text("Find a CPR-trained person")
-                .frame(width: 150, height: 100)
+                // Bottom button: width = 140, height = 100, with a fixed corner radius of 20.
+                .frame(width: 140, height: 100)
                 .font(.custom("renner", size: 18))
                 .background(Color.color1)
                 .foregroundColor(Color.colorBackground)
-                .cornerRadius(30)
+                .cornerRadius(20)
         }
     }
 
