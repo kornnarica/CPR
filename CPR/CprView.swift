@@ -165,7 +165,6 @@ struct CprView: View {
                             .foregroundStyle(Color.colorBackground)
                             .bold()
                     }
-                    .animation(nil, value: showMouthBlowButton)
                     .frame(height: 100)
                     .transition(.push(from: .trailing))
                     
