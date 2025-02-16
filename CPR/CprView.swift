@@ -64,84 +64,88 @@ struct CprView: View {
             
             VStack {
                 
-                Text(timerDisplay)
-                    .font(.custom("renner", size: 60))
-                    .bold()
-                    .foregroundStyle(Color.colorText1)
-                    .padding(.top, 30)
-                    .onReceive(timer) { _ in
-                        if second == 0 && minute != 0 {
-                            minute -= 1
-                            second = 59
-                            
-                        } else if second == 8 && minute == 0 {
-                            let utterance = AVSpeechUtterance(string: "prepare to Change person or call for help")
-                            utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
-                            utterance.rate = 0.5
-                            
-                            synthesizer.speak(utterance)
-                            second -= 1
-                            
-                        }else if second == 1 && minute == 1{
-                            let utterance = AVSpeechUtterance(string: "Don't stop doing CPR")
-                            utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
-                            utterance.rate = 0.5
-                            synthesizer.speak(utterance)
-                            
-                            second -= 1
-                        } else if second == 0 && minute == 0 {
-                            timer.upstream.connect().cancel()
-                            audioPlayer?.stop()
-                            
-                            if bystanders == 1 {
-                                showAlert = true
+                VStack {
+                    Text(timerDisplay)
+                        .font(.custom("renner", size: 60))
+                        .bold()
+                        .foregroundStyle(Color.colorText1)
+                        .padding(.top, 30)
+                        .onReceive(timer) { _ in
+                            if second == 0 && minute != 0 {
+                                minute -= 1
+                                second = 59
+                                
+                            } else if second == 8 && minute == 0 {
+                                let utterance = AVSpeechUtterance(string: "prepare to Change person or call for help")
+                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                utterance.rate = 0.5
+                                
+                                synthesizer.speak(utterance)
+                                second -= 1
+                                
+                            }else if second == 1 && minute == 1{
+                                let utterance = AVSpeechUtterance(string: "Don't stop doing CPR")
+                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                utterance.rate = 0.5
+                                synthesizer.speak(utterance)
+                                
+                                second -= 1
+                            } else if second == 0 && minute == 0 {
+                                timer.upstream.connect().cancel()
+                                audioPlayer?.stop()
+                                
+                                if bystanders == 1 {
+                                    showAlert = true
+                                } else {
+                                    let utterance = AVSpeechUtterance(string: "Change person")
+                                    utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                    utterance.rate = 0.5
+                                    
+                                    synthesizer.speak(utterance)
+                                }
                             } else {
-                                let utterance = AVSpeechUtterance(string: "Change person")
-                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
-                                utterance.rate = 0.5
-                                
-                                synthesizer.speak(utterance)
+                                second -= 1
                             }
-                        } else {
-                            second -= 1
-                        }
-                        if second / 10 == 0 {
-                            timerDisplay = "0\(minute):0\(second)"
-                        } else {
-                            timerDisplay = "0\(minute):\(second)"
-                        }
-                    }
-                    .onReceive(blowTimer) { _ in
-                        if second <= 10 && minute == 0 {
-                            blowTimer.upstream.connect().cancel()
-                        } else {
-                            withAnimation {
-                                self.showButton = true
-                                
-                                let utterance = AVSpeechUtterance(string: "Give 2 mouth blows")
-                                utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
-                                utterance.rate = 0.5
-                                
-                                synthesizer.speak(utterance)
+                            if second / 10 == 0 {
+                                timerDisplay = "0\(minute):0\(second)"
+                            } else {
+                                timerDisplay = "0\(minute):\(second)"
                             }
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                        }
+                        .onReceive(blowTimer) { _ in
+                            if second <= 10 && minute == 0 {
+                                blowTimer.upstream.connect().cancel()
+                            } else {
                                 withAnimation {
-                                    self.showButton = false
+                                    self.showButton = true
+                                    
+                                    let utterance = AVSpeechUtterance(string: "Give 2 mouth blows")
+                                    utterance.voice = AVSpeechSynthesisVoice(identifier: "com.apple.voice.compact.en-US.Samantha")
+                                    utterance.rate = 0.5
+                                    
+                                    synthesizer.speak(utterance)
+                                }
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                                    withAnimation {
+                                        self.showButton = false
+                                    }
                                 }
                             }
                         }
-                    }
-                    .onReceive(beatTimer) { _ in
-                        if second == 0 && minute == 0 {
-                            beatTimer.upstream.connect().cancel()
-                        } else {
-                            beatCount += 1
+                        .onReceive(beatTimer) { _ in
+                            if second == 0 && minute == 0 {
+                                beatTimer.upstream.connect().cancel()
+                            } else {
+                                beatCount += 1
+                            }
                         }
-                    }
+                
                 
                 Rectangle()
                     .frame(width: 300, height: 1)
                     .foregroundStyle(Color.color2)
+            }
+                .frame(height: 100)
                 
                 Spacer()
                 

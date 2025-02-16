@@ -254,14 +254,11 @@ struct ContentView: View {
                                     selectCondition: selectCondition,
                                     selectBystanders: selectBystanders),
                                    isActive: $callAmbulance)
-                        .padding(10)
                     
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
-                        .padding(10)
                     
-                    // "Continue" Button
                     Button(action: { goToInstruction = true }) {
                         Text("Continue")
                             .bold()
@@ -272,12 +269,6 @@ struct ContentView: View {
                             .background(Color.color1)
                             .cornerRadius(300 * cornerRadiusRatio)
                     }
-                    
-                    Rectangle()
-                        .frame(width: 300, height: 1)
-                        .foregroundStyle(Color.color2)
-                        .padding(10)
-                        .padding(.bottom, 20)
                 }
                 
                 NavigationLink("", destination: InstructionView(bystanders: getByStanders()), isActive: $goToInstruction)
