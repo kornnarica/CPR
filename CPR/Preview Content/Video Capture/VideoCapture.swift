@@ -17,6 +17,9 @@ protocol VideoCaptureDelegate: AnyObject {
     /// Informs the delegate when the Video Capture creates a new publisher.
     func videoCapture(_ videoCapture: CameraManager,
                       didCreate framePublisher: FramePublisher)
+    
+    func videoCapture(videoCapture: VideoFileManager,
+                      didCreate framePublisher: FramePublisher)
 }
 
 class CameraManager: NSObject {

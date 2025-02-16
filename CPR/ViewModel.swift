@@ -40,6 +40,10 @@ class ViewModel: ObservableObject {
 }
 
 extension ViewModel: VideoCaptureDelegate {
+    func videoCapture(videoCapture: VideoFileManager, didCreate framePublisher: FramePublisher) {
+        
+    }
+    
     func videoCapture(_ videoCapture: CameraManager, didCreate framePublisher: FramePublisher) {
         videoProcessingChain.upstreamFramePublisher = framePublisher
     }
