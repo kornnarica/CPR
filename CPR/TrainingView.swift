@@ -14,6 +14,7 @@ struct TrainingView: View {
     
     @StateObject var viewModel = ViewModel()
     @State private var synthesizer = AVSpeechSynthesizer()
+    @State private var goToTrainingInstruction = false
     
     var body: some View {
         GeometryReader { geometry in
@@ -27,19 +28,13 @@ struct TrainingView: View {
                         .padding(10)
                     
                     Rectangle()
+                        .frame(width: 250, height: 350)
+                        .cornerRadius(20)
+                    
+                    Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
-                    
-                    if let currentFrame = viewModel.currentFrame {
-                        Image(decorative: currentFrame, scale: 1, orientation: Image.Orientation.left)
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 400, height: 400)
-                        
-                        Rectangle()
-                            .frame(width: 300, height: 1)
-                            .foregroundStyle(Color.color2)
-                    }
+                        .padding(10)
                     
                     HStack {
                         ZStack {
@@ -104,14 +99,25 @@ struct TrainingView: View {
                     Text(viewModel.cprSpeedFeedback)
                         .foregroundColor(Color.colorBackground)
                         .fontWeight(.bold)
-                        .frame(width: 300, height: 100)
+                        .frame(width: 300, height: 70)
                         .background(getColor(for: viewModel.cprSpeedFeedback))
-                        .cornerRadius(50)
+                        .cornerRadius(20) // Consistent corner radius
                         .padding(5)
                     
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
+                    
+                    Button(action: { goToTrainingInstruction = true }) {
+                        Text("How to do CPR?")
+                            .font(.custom("Renner", size: 23))
+                            .foregroundColor(Color.colorBackground)
+                            .fontWeight(.bold)
+                            .frame(width: 300, height: 80)
+                            .background(Color.color3)
+                            .cornerRadius(20) // Consistent corner radius
+                    }
+                    NavigationLink("", destination: TrainingInstructionsView(), isActive: $goToTrainingInstruction)
                 }
             }
         }
@@ -124,7 +130,7 @@ struct TrainingView: View {
         case "Too slow. Speed up.", "Too fast. Slow down.":
             return Color.color1
         default:
-            return Color.color3
+            return Color.color1
         }
     }
     

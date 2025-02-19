@@ -72,7 +72,7 @@ struct ContentView: View {
                         .background(Color.color3)
                         .cornerRadius(175 * cornerRadiusRatio)
                         .foregroundStyle(Color.colorBackground)
-                        .padding(.top, 100)
+                        .padding(.top, 40)
                         .padding(.bottom, 5)
                 }
                 
@@ -236,16 +236,14 @@ struct ContentView: View {
                             }
                         }
                     }
-                    
-                    // "Call Ambulance" Button
                     Button(action: { callAmbulance = true }) {
                         Text("Call Ambulance")
                             .font(.custom("renner", size: 25))
                             .bold()
+                            .foregroundStyle(Color.colorBackground)
                             .frame(width: 300, height: 75)
                             .background(Color.colorText1)
                             .cornerRadius(300 * cornerRadiusRatio)
-                            .foregroundStyle(Color.colorBackground)
                     }
                     NavigationLink("", destination: CallAmbulanceView(
                                     selectGender: selectGender,
@@ -258,6 +256,8 @@ struct ContentView: View {
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
+                        .padding(.vertical, 5) 
+
                     
                     Button(action: { goToInstruction = true }) {
                         Text("Continue")
@@ -272,7 +272,6 @@ struct ContentView: View {
                 }
                 
                 NavigationLink("", destination: InstructionView(bystanders: getByStanders()), isActive: $goToInstruction)
-                    .padding(10)
             }
             if showAED {
                 findAEDView(showAED: $showAED)

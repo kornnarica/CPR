@@ -27,11 +27,17 @@ struct AEDArrivesView: View {
                 Text("Open AED Box")
                     .font(.custom("renner", size: 35))
                     .bold()
+                    .foregroundStyle(Color.colorText1)
                 
                 Rectangle()
                     .frame(width: 300, height: 1)
                     .foregroundStyle(Color.color2)
                     .cornerRadius(300 * cornerRadiusRatio)
+                
+                Text("Do according to the AED box")
+                    .font(.custom("renner", size: 25))
+                    .bold()
+                    .foregroundStyle(Color.colorText1)
                 
                 Image("cprAED")
                     .resizable()
@@ -58,6 +64,7 @@ struct AEDArrivesView: View {
                 }
             }
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
