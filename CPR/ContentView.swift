@@ -29,7 +29,7 @@ struct selectButton: View {
                     .fixedSize(horizontal: true, vertical: true)
                     .frame(maxWidth: 80, alignment: .leading)
             }
-            .padding(.leading, 20)
+            .padding(.leading, 8)
         }
     }
 }
@@ -61,21 +61,6 @@ struct ContentView: View {
                 .ignoresSafeArea()
             
             VStack {
-                // "Find Assistance" Button
-                Button {
-                    showAED = true
-                } label: {
-                    Text("Find Assistance")
-                        .font(.title3)
-                        .bold()
-                        .frame(width: 175, height: 75)
-                        .background(Color.color1)
-                        .cornerRadius(175 * cornerRadiusRatio)
-                        .foregroundStyle(Color.colorBackground)
-                        .padding(.top, 40)
-                        .padding(.bottom, 5)
-                }
-                
                 Rectangle()
                     .frame(width: 300, height: 1)
                     .foregroundStyle(Color.color2)
@@ -236,23 +221,33 @@ struct ContentView: View {
                             }
                         }
                     }
-                    Button(action: { callAmbulance = true }) {
-                        Text("Call Ambulance")
-                            .font(.custom("renner", size: 25))
-                            .bold()
-                            .foregroundStyle(Color.colorBackground)
-                            .frame(width: 300, height: 75)
-                            .background(Color.colorText1)
-                            .cornerRadius(300 * cornerRadiusRatio)
-                    }
-                    NavigationLink("", destination: CallAmbulanceView(
-                                    selectGender: selectGender,
-                                    selectAge: selectAge,
-                                    selectPatients: selectPatients,
-                                    selectCondition: selectCondition,
-                                    selectBystanders: selectBystanders),
-                                   isActive: $callAmbulance)
                     
+                    HStack{
+                        Button {
+                            showAED = true
+                        } label: {
+                            Text("Find Assistance")
+                                .font(.custom("renner", size: 20))
+                                .bold()
+                                .frame(width: 180, height: 75)
+                                .background(Color.color1)
+                                .cornerRadius(175 * cornerRadiusRatio)
+                                .foregroundStyle(Color.colorBackground)
+                        }
+                        
+                        NavigationLink("Call Ambulance", destination: CallAmbulanceView(
+                            selectGender: selectGender,
+                            selectAge: selectAge,
+                            selectPatients: selectPatients,
+                            selectCondition: selectCondition,
+                            selectBystanders: selectBystanders))
+                        .font(.custom("renner", size: 20))
+                        .bold()
+                        .foregroundStyle(Color.colorBackground)
+                        .frame(width: 180, height: 75)
+                        .background(Color.color1)
+                        .cornerRadius(175 * cornerRadiusRatio)
+                    }
                     Rectangle()
                         .frame(width: 300, height: 1)
                         .foregroundStyle(Color.color2)
@@ -265,9 +260,10 @@ struct ContentView: View {
                             .foregroundStyle(Color.colorBackground)
                             .fontWeight(.bold)
                             .font(.custom("renner", size: 30))
-                            .frame(width: 300, height: 100)
-                            .background(Color.color1)
+                            .frame(width: 370, height: 100)
+                            .background(Color.color3)
                             .cornerRadius(300 * cornerRadiusRatio)
+                            .padding(.bottom, 20)
                     }
                 }
                 

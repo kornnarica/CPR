@@ -35,7 +35,7 @@ struct InstructionCardView: View {
             Image(step.image)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 400, height: 400)
+                .frame(width: 400, height: 350)
             
             Text("Step \(order + 1)")
                 .foregroundStyle(Color.colorText1)

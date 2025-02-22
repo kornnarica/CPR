@@ -15,6 +15,7 @@ struct TrainingView: View {
     @StateObject var viewModel = ViewModel()
     @State private var synthesizer = AVSpeechSynthesizer()
     @State private var goToTrainingInstruction = false
+    private let cornerRadiusRatio: CGFloat = 20.0 / 300.0
     
     var body: some View {
         GeometryReader { geometry in
@@ -27,7 +28,9 @@ struct TrainingView: View {
                         .foregroundStyle(Color.color2)
                         .padding(10)
                     
-                    Rectangle()
+                    Image("cprPicture")
+                        .resizable()
+                        .scaledToFill()
                         .frame(width: 250, height: 350)
                         .cornerRadius(20)
                     
@@ -101,7 +104,7 @@ struct TrainingView: View {
                         .fontWeight(.bold)
                         .frame(width: 300, height: 70)
                         .background(getColor(for: viewModel.cprSpeedFeedback))
-                        .cornerRadius(20) // Consistent corner radius
+                        .cornerRadius(300 * cornerRadiusRatio)
                         .padding(5)
                     
                     Rectangle()
@@ -115,7 +118,7 @@ struct TrainingView: View {
                             .fontWeight(.bold)
                             .frame(width: 300, height: 80)
                             .background(Color.color3)
-                            .cornerRadius(20) // Consistent corner radius
+                            .cornerRadius(300 * cornerRadiusRatio)
                     }
                     NavigationLink("", destination: TrainingInstructionsView(), isActive: $goToTrainingInstruction)
                 }
