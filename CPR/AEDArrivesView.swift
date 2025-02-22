@@ -34,10 +34,11 @@ struct AEDArrivesView: View {
                     .foregroundStyle(Color.color2)
                     .cornerRadius(300 * cornerRadiusRatio)
                 
-                Text("Do according to the AED box")
+                Text("Do according to the AED box\n Do not turn off app")
                     .font(.custom("renner", size: 25))
                     .bold()
                     .foregroundStyle(Color.colorText1)
+                    .multilineTextAlignment(.center)
                 
                 Image("cprAED")
                     .resizable()

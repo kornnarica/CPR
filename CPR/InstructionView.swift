@@ -63,7 +63,7 @@ struct InstructionView: View {
         Step(image: "cpr1", description: "Call for help from everyone"),
         Step(image: "cpr2", description: "Lay the person on their back."),
         Step(image: "cpr3", description: "Open the airway by tilting their head up."),
-        Step(image: "cpr4", description: "Adjust your own position.")
+        Step(image: "cpr4", description: "Adjust your position according to the picture.")
     ]
     
     // Define the corner radius ratio (based on a width of 300 and a corner radius of 20)

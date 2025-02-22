@@ -69,7 +69,7 @@ struct ContentView: View {
                         .font(.title3)
                         .bold()
                         .frame(width: 175, height: 75)
-                        .background(Color.color3)
+                        .background(Color.color1)
                         .cornerRadius(175 * cornerRadiusRatio)
                         .foregroundStyle(Color.colorBackground)
                         .padding(.top, 40)

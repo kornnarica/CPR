@@ -26,10 +26,10 @@ struct NoInternetView: View {
                     .padding(.bottom, 10)
                 
                 Text(selectedText)
-                    .font(.custom("Renner", size:selectedText == "Find an AED and a trained person to do CPR" ? 28 : 40))
+                    .font(.custom("Renner", size:selectedText == "Locate an AED" ? 40 : 28))
                     .foregroundColor(Color.colorBackground)
                     .fontWeight(.bold)
-                    .frame(width: selectedText == "Find an AED and a trained person to do CPR" ? 350 : 300, height: selectedText == "Find an AED and a trained person to do CPR" ? 120 : 100)
+                    .frame(width: selectedText == "Locate an AED" ? 300 : 350, height: selectedText == "Locate an AED" ? 100 : 120)
                     .background(Color.color2)
                     .cornerRadius(30)
                     .multilineTextAlignment(.center)

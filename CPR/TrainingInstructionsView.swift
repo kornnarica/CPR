@@ -33,7 +33,7 @@ struct TrainingInstructionsView: View {
                     .foregroundStyle(Color.color2)
                     .cornerRadius(300 * cornerRadiusRatio)
                 
-                Text("Put your hand in this position after the picture")
+                Text("Put your hand in this position according the picture")
                     .font(.custom("renner", size: 25))
                     .foregroundStyle(Color.colorText1)
                     .bold()
