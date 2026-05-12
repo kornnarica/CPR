@@ -16,8 +16,8 @@ let package = Package(
         .iOSApplication(
             name: "RescueReady",
             targets: ["AppModule"],
-            bundleIdentifier: "sanpawat.test-app-2",
-            teamIdentifier: "8JV6WJXYQU",
+            bundleIdentifier: "Kornpong-app-2",
+            teamIdentifier: "DL65F436WG",
             displayVersion: "1.0",
             bundleVersion: "1",
             appIcon: .asset("AppIcon"),

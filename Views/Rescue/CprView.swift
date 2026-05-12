@@ -134,8 +134,10 @@ struct CprView: View {
                     .onReceive(beatTimer) { _ in
                         if second == 0 && minute == 0 {
                             beatTimer.upstream.connect().cancel()
+                            HapticManager.shared.playNotification(type: .success)
                         } else {
                             beatCount += 1
+                            HapticManager.shared.playBeatImpact()
                         }
                     }
                 
